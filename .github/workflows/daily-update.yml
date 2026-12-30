@@ -1,4 +1,4 @@
-name: Daily FX update
+name: Daily update
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: daily-fx-update
+  group: daily-update
   cancel-in-progress: false
 
 jobs:
@@ -33,26 +33,26 @@ jobs:
       - name: Sync FX rates and check provider data
         run: node scripts/sync-fx-and-check.mjs --write
 
+      - name: Watch Microsoft Foundry meters and provider pricing pages
+        run: node scripts/watch-models.mjs --write --report /tmp/watch-report.md
+
       - name: Test
         run: npm test
 
       - name: Build
         run: npm run build
 
-      # Opens or updates a PR only when one of the listed files has changed.
+      # Opens or updates a PR only when FX rates or snapshots have changed.
       - name: Open pull request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
         with:
-          branch: automation/daily-fx-update
+          branch: automation/daily-update
           delete-branch: true
           add-paths: |
             src/data/currency.ts
             src/data/fx-rates.ts
-          commit-message: 'chore(data): update FX rates'
-          title: 'chore(data): update FX rates'
-          body: |
-            Automated update of the USD to CHF and USD to EUR reference rates.
-
-            Source: https://api.frankfurter.dev
-
-            Tests and the production build passed before this pull request was opened.
+            data/snapshots/foundry-meters.json
+            data/snapshots/source-hashes.json
+          commit-message: 'chore(data): daily FX and model watch update'
+          title: 'chore(data): daily FX and model watch update'
+          body-path: /tmp/watch-report.md
