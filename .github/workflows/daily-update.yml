@@ -1,0 +1,58 @@
+name: Daily FX update
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-fx-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync FX rates and check provider data
+        run: node scripts/sync-fx-and-check.mjs --write
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # Opens or updates a PR only when one of the listed files has changed.
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/daily-fx-update
+          delete-branch: true
+          add-paths: |
+            src/data/currency.ts
+            src/data/fx-rates.ts
+          commit-message: 'chore(data): update FX rates'
+          title: 'chore(data): update FX rates'
+          body: |
+            Automated update of the USD to CHF and USD to EUR reference rates.
+
+            Source: https://api.frankfurter.dev
+
+            Tests and the production build passed before this pull request was opened.
