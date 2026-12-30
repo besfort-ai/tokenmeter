@@ -1,0 +1,167 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildCompareRows } from '@/data/compare-data';
+import { CATALOG_VERIFIED_AT, FRESHNESS_THRESHOLDS_DAYS } from '@/data/catalog-meta';
+
+const rows = buildCompareRows();
+const verifiedAt = String(CATALOG_VERIFIED_AT).slice(0, 10);
+const today = new Date().toISOString().slice(0, 10);
+const ageDays = Math.max(0, Math.floor((Date.parse(today) - Date.parse(verifiedAt)) / 86_400_000));
+
+const thresholds = Object.entries(FRESHNESS_THRESHOLDS_DAYS as unknown as Record<string, unknown>)
+  .filter((entry): entry is [string, number] => typeof entry[1] === 'number')
+  .sort((a, b) => a[1] - b[1]);
+
+const levels = ['official', 'derived', 'estimate'];
+const countLevel = (list: typeof rows, level: string): number =>
+  list.filter((row) => String(row.confidence) === level).length;
+const confidence = levels.map((level) => {
+  const count = countLevel(rows, level);
+  return { level, count, percent: rows.length ? (count / rows.length) * 100 : 0 };
+});
+const hiddenCacheMeters = rows.filter((row) => row.cachedUsd == null).length;
+
+const providerNames = [...new Set(rows.map((row) => row.provider))].sort((a, b) => a.localeCompare(b));
+const byProvider = providerNames.map((name) => {
+  const list = rows.filter((row) => row.provider === name);
+  return {
+    name,
+    total: list.length,
+    counts: levels.map((level) => countLevel(list, level)),
+    hidden: list.filter((row) => row.cachedUsd == null).length,
+    latest: list.map((row) => String(row.effectiveDate ?? '')).sort().at(-1) || '—',
+  };
+});
+
+// Variant conditions can also hold time-of-day windows, so only accept calendar dates.
+const asDate = (value: unknown): string | null =>
+  typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : null;
+
+const upcoming = rows
+  .flatMap((row) => {
+    const variants = (row.variants ?? []) as unknown as Array<Record<string, unknown>>;
+    return variants.flatMap((variant) => {
+      const conditions = (variant.conditions ?? {}) as Record<string, unknown>;
+      const label = String(variant.label ?? variant.name ?? variant.id ?? 'Price variant');
+      return [
+        { date: asDate(conditions.from), action: 'Starts' },
+        { date: asDate(conditions.until), action: 'Ends' },
+      ].flatMap(({ date, action }) =>
+        date && date >= today ? [{ date, action, label, model: row.model, provider: row.provider, tier: String(row.tier ?? '') }] : [],
+      );
+    });
+  })
+  .sort((a, b) => a.date.localeCompare(b.date));
+---
+
+<BaseLayout title='Data freshness' description='When the LLMSpend price catalog was last verified, how confident each price is, and which scheduled changes are coming.'>
+  <div class='wrap pt-12'>
+    <h1 class='text-3xl md:text-4xl'>Data freshness</h1>
+    <p class='mt-3 max-w-2xl text-muted'>When the catalog was last verified, how each price was sourced, and which changes are scheduled.</p>
+
+    <div class='mt-8 grid gap-5 lg:grid-cols-2'>
+      <section class='card p-6' aria-labelledby='verified-title' id='verification' data-verified={verifiedAt}>
+        <h2 id='verified-title' class='text-base'>Catalog verified</h2>
+        <p class='num mt-3 text-3xl font-medium'><time datetime={verifiedAt}>{verifiedAt}</time></p>
+        <p class='mt-1 text-sm text-muted'><span class='num' id='age-days'>{ageDays}</span> days ago</p>
+        <ul class='mt-6 flex flex-wrap gap-2' aria-label='Freshness thresholds'>
+          {
+            thresholds.map(([name, days]) => (
+              <li class='badge' data-threshold={days}>
+                {name}: {days} days,&nbsp;<span data-state>{ageDays <= days ? 'within' : 'passed'}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class='card p-6' aria-labelledby='confidence-title'>
+        <h2 id='confidence-title' class='text-base'>Price confidence</h2>
+        <dl class='mt-4 space-y-4'>
+          {
+            confidence.map((item) => (
+              <div>
+                <div class='flex justify-between text-sm'>
+                  <dt>{item.level}</dt>
+                  <dd class='num'>{item.count} ({item.percent.toFixed(1)}%)</dd>
+                </div>
+                <div class='mt-1.5 h-2 overflow-hidden rounded-full border border-line-strong bg-raised' aria-hidden='true'>
+                  <div class='h-full bg-acid' style={`width:${item.percent}%`} />
+                </div>
+              </div>
+            ))
+          }
+        </dl>
+        <p class='mt-5 text-sm text-muted'>
+          <span class='num text-ink'>{hiddenCacheMeters}</span> of <span class='num'>{rows.length}</span> prices have a hidden cache meter: no cached-input rate is listed.
+        </p>
+      </section>
+    </div>
+
+    <section class='mt-12' aria-labelledby='providers-title'>
+      <h2 id='providers-title' class='text-xl'>By provider</h2>
+      <div class='card mt-4 overflow-x-auto' role='region' aria-label='Freshness by provider' tabindex='0'>
+        <table class='data-table min-w-[44rem]'>
+          <thead>
+            <tr>
+              <th scope='col'>Provider</th>
+              <th scope='col' class='right'>Prices</th>
+              {levels.map((level) => <th scope='col' class='right'>{level}</th>)}
+              <th scope='col' class='right'>No cache meter</th>
+              <th scope='col'>Latest effective date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              byProvider.map((item) => (
+                <tr>
+                  <td class='font-medium'>{item.name}</td>
+                  <td class='num right'>{item.total}</td>
+                  {item.counts.map((count) => <td class='num right'>{count}</td>)}
+                  <td class='num right'>{item.hidden}</td>
+                  <td class='num'>{item.latest}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class='mt-12' aria-labelledby='upcoming-title'>
+      <h2 id='upcoming-title' class='text-xl'>Scheduled price changes</h2>
+      {
+        upcoming.length ? (
+          <ul class='card mt-4 divide-y divide-line'>
+            {upcoming.map((item) => (
+              <li class='flex flex-wrap items-baseline gap-x-5 gap-y-1 px-5 py-3.5 text-sm'>
+                <time class='num' datetime={item.date}>{item.date}</time>
+                <span class='badge'>{item.action}</span>
+                <span class='font-medium'>{item.model}</span>
+                <span class='text-muted'>{[item.provider, item.tier, item.label].filter(Boolean).join(' · ')}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class='mt-3 text-muted'>No dated changes were scheduled in the catalog when this page was built.</p>
+        )
+      }
+      <p class='mt-3 text-xs text-muted'>List generated on <time class='num' datetime={today}>{today}</time>.</p>
+    </section>
+  </div>
+
+  <script>
+    // The page is static, so recompute age on load instead of showing the build-day value.
+    const section = document.getElementById('verification');
+    const verified = Date.parse(section?.dataset.verified ?? '');
+    if (section && Number.isFinite(verified)) {
+      const age = Math.max(0, Math.floor((Date.now() - verified) / 86_400_000));
+      const label = document.getElementById('age-days');
+      if (label) label.textContent = String(age);
+      section.querySelectorAll<HTMLElement>('[data-threshold]').forEach((badge) => {
+        const state = badge.querySelector('[data-state]');
+        if (state) state.textContent = age <= Number(badge.dataset.threshold) ? 'within' : 'passed';
+      });
+    }
+  </script>
+</BaseLayout>

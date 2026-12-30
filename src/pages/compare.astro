@@ -1,0 +1,430 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildCompareRows } from '@/data/compare-data';
+import { USD_TO_CHF, USD_TO_EUR } from '@/data/fx-rates';
+import { DEFAULT_WORKLOAD } from '@/lib/calc';
+
+const rows = buildCompareRows();
+const providerNames = [...new Set(rows.map((row) => row.provider))].sort((a, b) => a.localeCompare(b));
+const payload = JSON.stringify({
+  rows,
+  rates: { USD: 1, CHF: USD_TO_CHF, EUR: USD_TO_EUR },
+}).replace(/</g, '\\u003c');
+
+const tiers = [
+  { value: 'all', label: 'All' },
+  { value: 'global', label: 'Global' },
+  { value: 'datazone', label: 'DataZone' },
+  { value: 'regional', label: 'Regional' },
+  { value: 'direct', label: 'Direct' },
+];
+const confidences = [
+  { value: 'all', label: 'All' },
+  { value: 'official', label: 'official' },
+  { value: 'derived', label: 'derived' },
+  { value: 'estimate', label: 'estimate' },
+];
+const currencies = ['USD', 'CHF', 'EUR'].map((value) => ({ value, label: value }));
+const groups = [
+  { key: 'tier', label: 'Tier', options: tiers, active: 'all' },
+  { key: 'confidence', label: 'Confidence', options: confidences, active: 'all' },
+  { key: 'currency', label: 'Currency', options: currencies, active: 'USD' },
+];
+const columns = [
+  { key: 'model', label: 'Provider / Model', right: false },
+  { key: 'tier', label: 'Tier', right: false },
+  { key: 'input', label: 'Input /1M', right: true },
+  { key: 'cached', label: 'Cached /1M', right: true },
+  { key: 'output', label: 'Output /1M', right: true },
+  { key: 'total', label: 'Est. total', right: true },
+  { key: 'updated', label: 'Updated', right: false },
+];
+const defaultCache = 97;
+---
+
+<BaseLayout title='Compare LLM API prices' description='Search, filter and sort LLM API token prices across providers, with workload totals in USD, CHF and EUR.'>
+  <div class='wrap pt-12'>
+    <h1 class='text-3xl md:text-4xl'>Compare LLM API prices</h1>
+    <p class='mt-3 max-w-2xl text-muted'>Filter the catalog, set a workload and sort by what it would cost. Open a row for sources, cache-write rates and price variants.</p>
+
+    <section class='card mt-8 p-5' aria-label='Filters and workload'>
+      <div class='grid gap-4 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1.3fr]'>
+        <div>
+          <label class='label' for='search'>Search</label>
+          <input class='field' id='search' type='search' placeholder='Model, provider or host' autocomplete='off' />
+        </div>
+        <div>
+          <label class='label' for='provider'>Provider</label>
+          <select class='field' id='provider'>
+            <option value=''>All providers</option>
+            {providerNames.map((name) => <option value={name}>{name}</option>)}
+          </select>
+        </div>
+        <div>
+          <label class='label' for='input-tokens'>Input (M tokens)</label>
+          <input class='field num' id='input-tokens' type='number' min='0' step='any' inputmode='decimal' value={DEFAULT_WORKLOAD.inputTokens / 1_000_000} />
+        </div>
+        <div>
+          <label class='label' for='output-tokens'>Output (K tokens)</label>
+          <input class='field num' id='output-tokens' type='number' min='0' step='any' inputmode='decimal' value={DEFAULT_WORKLOAD.outputTokens / 1_000} />
+        </div>
+        <div>
+          <div class='flex justify-between'>
+            <label class='label' for='cache-hit'>Cache-hit rate</label>
+            <output class='num text-sm' id='cache-value' for='cache-hit'>{defaultCache}%</output>
+          </div>
+          <input class='mt-2 w-full' id='cache-hit' type='range' min='0' max='100' step='1' value={defaultCache} />
+        </div>
+      </div>
+
+      <div class='mt-5 flex flex-wrap items-end gap-x-8 gap-y-4'>
+        {
+          groups.map((group) => (
+            <div role='group' aria-label={group.label}>
+              <span class='label'>{group.label}</span>
+              <div class='flex flex-wrap gap-1.5'>
+                {group.options.map((option) => (
+                  <button type='button' class='pill' data-group={group.key} data-value={option.value} aria-pressed={option.value === group.active ? 'true' : 'false'}>
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+        <label class='flex min-h-8 items-center gap-2 text-sm'>
+          <input id='cache-only' type='checkbox' class='size-4' />
+          Has cache meter only
+        </label>
+      </div>
+    </section>
+
+    <div class='mt-6 flex flex-wrap items-center gap-3'>
+      <p class='text-sm text-muted' id='result-count' role='status'></p>
+      <div class='ml-auto flex items-center gap-2'>
+        <span class='text-sm text-muted' id='csv-status' role='status'></span>
+        <button type='button' class='btn' id='copy-csv'>Copy CSV</button>
+        <button type='button' class='btn' id='download-csv'>Download CSV</button>
+      </div>
+    </div>
+
+    <div class='card mt-3 overflow-x-auto' role='region' aria-label='Price comparison' tabindex='0'>
+      <table class='data-table min-w-[64rem]'>
+        <thead>
+          <tr>
+            {
+              columns.map((column) => (
+                <th scope='col' class:list={[{ right: column.right }]} data-column={column.key}>
+                  <button type='button' class='hover:text-ink' data-sort={column.key}>
+                    {column.label} <span class='num inline-block w-3' aria-hidden='true' data-arrow></span>
+                  </button>
+                </th>
+              ))
+            }
+            <th scope='col'>Safe Change $ (/range)</th>
+          </tr>
+        </thead>
+        <tbody id='rows'></tbody>
+      </table>
+      <noscript><p class='p-5 text-sm text-muted'>The comparison table needs JavaScript.</p></noscript>
+    </div>
+
+    <p class='mt-4 max-w-3xl text-xs text-muted'>
+      Totals use base rates. Where no cached price is listed, cache hits are billed at the full input rate. Cache writes and conditional variants are shown in row details but are not included in totals.
+    </p>
+  </div>
+
+  <script is:inline type='application/json' id='compare-data' set:html={payload} />
+
+  <script>
+    type Currency = 'USD' | 'CHF' | 'EUR';
+    type SortKey = 'model' | 'tier' | 'input' | 'cached' | 'output' | 'total' | 'updated';
+
+    interface Row {
+      id: string;
+      provider: string;
+      model: string;
+      host?: string | null;
+      tier?: string | null;
+      inputUsd: number | null;
+      cachedUsd: number | null;
+      outputUsd: number | null;
+      confidence: string;
+      cachedConfidence?: string | null;
+      effectiveDate?: string | null;
+      notes?: unknown;
+      sourceNote?: unknown;
+      cacheWriteRates?: unknown;
+      tokenizerNote?: unknown;
+      variants?: unknown;
+    }
+
+    const byId = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+    const data = JSON.parse(byId('compare-data').textContent ?? '{}') as {
+      rows: Row[];
+      rates: Record<Currency, number>;
+    };
+
+    const search = byId<HTMLInputElement>('search');
+    const provider = byId<HTMLSelectElement>('provider');
+    const inputTokens = byId<HTMLInputElement>('input-tokens');
+    const outputTokens = byId<HTMLInputElement>('output-tokens');
+    const cacheHit = byId<HTMLInputElement>('cache-hit');
+    const cacheOnly = byId<HTMLInputElement>('cache-only');
+    const tbody = byId<HTMLTableSectionElement>('rows');
+    const csvStatus = byId('csv-status');
+
+    const selected: Record<string, string> = { tier: 'all', confidence: 'all', currency: 'USD' };
+    const expanded = new Set<string>();
+    const symbols: Record<Currency, string> = { USD: '$', CHF: 'CHF ', EUR: '€' };
+    let sortKey: SortKey = 'total';
+    let direction: 1 | -1 = 1;
+
+    const currency = (): Currency => selected.currency as Currency;
+    const readNumber = (el: HTMLInputElement): number => Math.max(0, Number(el.value) || 0);
+    const escapeHtml = (value: unknown): string =>
+      String(value ?? '').replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+
+    const money = (usd: number | null): string => {
+      if (usd == null) return '—';
+      const value = usd * data.rates[currency()];
+      return (
+        symbols[currency()] +
+        value.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: value < 10 ? 4 : 2,
+        })
+      );
+    };
+
+    const total = (row: Row): number | null => {
+      if (row.inputUsd == null || row.outputUsd == null) return null;
+      const input = readNumber(inputTokens);
+      const output = readNumber(outputTokens) / 1000;
+      const hit = readNumber(cacheHit) / 100;
+      return (
+        input * (1 - hit) * row.inputUsd +
+        input * hit * (row.cachedUsd ?? row.inputUsd) +
+        output * row.outputUsd
+      );
+    };
+
+    const sortValue = (row: Row): string | number | null => {
+      switch (sortKey) {
+        case 'model':
+          return `${row.provider} ${row.model}`;
+        case 'tier':
+          return row.tier ?? null;
+        case 'input':
+          return row.inputUsd;
+        case 'cached':
+          return row.cachedUsd;
+        case 'output':
+          return row.outputUsd;
+        case 'updated':
+          return row.effectiveDate ?? null;
+        default:
+          return total(row);
+      }
+    };
+
+    const visibleRows = (): Row[] => {
+      const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      return data.rows
+        .filter((row) => {
+          const haystack = `${row.provider} ${row.model} ${row.host ?? ''}`.toLowerCase();
+          const tier = String(row.tier ?? '').toLowerCase().replace(/[^a-z]/g, '');
+          return (
+            terms.every((term) => haystack.includes(term)) &&
+            (!provider.value || row.provider === provider.value) &&
+            (selected.tier === 'all' || tier.includes(selected.tier)) &&
+            (selected.confidence === 'all' || row.confidence === selected.confidence) &&
+            (!cacheOnly.checked || row.cachedUsd != null)
+          );
+        })
+        .map((row) => ({ row, value: sortValue(row) }))
+        .sort((a, b) => {
+          if (a.value == null || b.value == null) {
+            return Number(a.value == null) - Number(b.value == null);
+          }
+          const order =
+            typeof a.value === 'number' && typeof b.value === 'number'
+              ? a.value - b.value
+              : String(a.value).localeCompare(String(b.value));
+          return order * direction;
+        })
+        .map(({ row }) => row);
+    };
+
+    // Catalog detail fields are optional and nested, so format them generically.
+    const describe = (value: unknown): string => {
+      if (value == null) return '';
+      if (Array.isArray(value)) return value.map(describe).filter(Boolean).join('; ');
+      if (typeof value === 'object') {
+        return Object.entries(value)
+          .filter(([, item]) => item != null)
+          .map(([key, item]) => {
+            const label = key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase();
+            return `${label}: ${describe(item)}`;
+          })
+          .join(' · ');
+      }
+      return String(value);
+    };
+
+    const detailHtml = (row: Row): string => {
+      const fields: [string, unknown][] = [
+        ['Source', row.sourceNote],
+        ['Notes', row.notes],
+        ['Cache-write rates (source values)', row.cacheWriteRates],
+        ['Tokenizer', row.tokenizerNote],
+        ['Cached-price confidence', row.cachedConfidence],
+      ];
+      const items = fields
+        .map(([label, value]) => [label, describe(value)])
+        .filter(([, value]) => value)
+        .map(
+          ([label, value]) =>
+            `<div><dt class='text-xs text-muted'>${escapeHtml(label)}</dt><dd class='mt-0.5 break-words'>${escapeHtml(value)}</dd></div>`,
+        );
+      const variants = Array.isArray(row.variants) ? row.variants : [];
+      if (variants.length) {
+        const list = variants.map((variant) => `<li>${escapeHtml(describe(variant))}</li>`).join('');
+        items.push(
+          `<div class='md:col-span-2'><dt class='text-xs text-muted'>Variants (source values)</dt><dd><ul class='mt-0.5 list-disc space-y-1 pl-4 break-words'>${list}</ul></dd></div>`,
+        );
+      }
+      return items.length
+        ? `<dl class='grid gap-4 md:grid-cols-2'>${items.join('')}</dl>`
+        : `<p class='text-muted'>No further details recorded for this row.</p>`;
+    };
+
+    const rowHtml = (row: Row, index: number): string => {
+      const open = expanded.has(row.id);
+      const meta = [row.provider, row.host].filter(Boolean).join(' · ');
+      return `<tr>
+        <td>
+          <button type='button' class='flex gap-2.5 text-left' data-toggle='${escapeHtml(row.id)}' aria-expanded='${open}' aria-controls='detail-${index}'>
+            <span class='num text-muted' aria-hidden='true' data-marker>${open ? '−' : '+'}</span>
+            <span><span class='block font-medium'>${escapeHtml(row.model)}</span><span class='block text-xs text-muted'>${escapeHtml(meta)}</span></span>
+          </button>
+        </td>
+        <td><span class='badge'>${escapeHtml(row.tier || '—')}</span></td>
+        <td class='num right'>${money(row.inputUsd)}</td>
+        <td class='num right'>${money(row.cachedUsd)}</td>
+        <td class='num right'>${money(row.outputUsd)}</td>
+        <td class='num right font-medium'>${money(total(row))}</td>
+        <td><span class='num block text-xs'>${escapeHtml(row.effectiveDate || '—')}</span><span class='text-xs text-muted'>${escapeHtml(row.confidence)}</span></td>
+        <td><a class='badge hover:text-ink' href='https://besfort.ai/range' rel='noopener noreferrer'>lab pending ↗</a></td>
+      </tr>
+      <tr id='detail-${index}' class='bg-raised' ${open ? '' : 'hidden'}><td colspan='8'>${detailHtml(row)}</td></tr>`;
+    };
+
+    const render = (): void => {
+      const rows = visibleRows();
+      byId('cache-value').textContent = `${cacheHit.value}%`;
+      byId('result-count').textContent = `${rows.length} of ${data.rows.length} prices`;
+      tbody.innerHTML = rows.length
+        ? rows.map(rowHtml).join('')
+        : `<tr><td colspan='8' class='text-muted'>No prices match these filters. Clear the search or choose All.</td></tr>`;
+
+      document.querySelectorAll<HTMLElement>('[data-column]').forEach((header) => {
+        const active = header.dataset.column === sortKey;
+        const arrow = header.querySelector('[data-arrow]');
+        if (active) header.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
+        else header.removeAttribute('aria-sort');
+        if (arrow) arrow.textContent = active ? (direction === 1 ? '↑' : '↓') : '';
+      });
+    };
+
+    const csvCell = (value: unknown): string => {
+      let text = String(value ?? '');
+      // Stop spreadsheet apps from reading catalog text as a formula.
+      if (typeof value === 'string' && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+      return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    };
+
+    const buildCsv = (): string => {
+      const header = [
+        'provider', 'model', 'host', 'tier',
+        'input_usd_per_1m', 'cached_usd_per_1m', 'output_usd_per_1m',
+        `estimated_total_${currency().toLowerCase()}`,
+        'confidence', 'effective_date', 'source_note',
+      ];
+      const lines = visibleRows().map((row) => {
+        const cost = total(row);
+        return [
+          row.provider, row.model, row.host, row.tier,
+          row.inputUsd, row.cachedUsd, row.outputUsd,
+          cost == null ? null : Number((cost * data.rates[currency()]).toFixed(6)),
+          row.confidence, row.effectiveDate, describe(row.sourceNote),
+        ];
+      });
+      return [header, ...lines].map((line) => line.map(csvCell).join(',')).join('\r\n');
+    };
+
+    [search, inputTokens, outputTokens, cacheHit].forEach((el) => el.addEventListener('input', render));
+    [provider, cacheOnly].forEach((el) => el.addEventListener('change', render));
+
+    document.querySelectorAll<HTMLButtonElement>('[data-group]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const group = button.dataset.group ?? '';
+        selected[group] = button.dataset.value ?? '';
+        document
+          .querySelectorAll<HTMLButtonElement>(`[data-group='${group}']`)
+          .forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        render();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const next = button.dataset.sort as SortKey;
+        if (next === sortKey) {
+          direction = direction === 1 ? -1 : 1;
+        } else {
+          sortKey = next;
+          direction = next === 'updated' ? -1 : 1;
+        }
+        render();
+      });
+    });
+
+    tbody.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-toggle]');
+      if (!button) return;
+      const id = button.dataset.toggle ?? '';
+      const open = !expanded.has(id);
+      if (open) expanded.add(id);
+      else expanded.delete(id);
+      button.setAttribute('aria-expanded', String(open));
+      const marker = button.querySelector('[data-marker]');
+      if (marker) marker.textContent = open ? '−' : '+';
+      const detail = document.getElementById(button.getAttribute('aria-controls') ?? '');
+      if (detail) detail.hidden = !open;
+    });
+
+    byId('copy-csv').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildCsv());
+        csvStatus.textContent = 'CSV copied';
+      } catch {
+        csvStatus.textContent = 'Copy blocked. Use Download CSV.';
+      }
+    });
+
+    byId('download-csv').addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob([buildCsv()], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'llmspend-prices.csv';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      csvStatus.textContent = 'CSV downloaded';
+    });
+
+    render();
+  </script>
+</BaseLayout>

@@ -1,0 +1,230 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildCompareRows } from '@/data/compare-data';
+import { providers } from '@/data/providers/index';
+import { CATALOG_VERIFIED_AT } from '@/data/catalog-meta';
+import { USD_TO_CHF, USD_TO_EUR } from '@/data/fx-rates';
+import { DEFAULT_WORKLOAD, formatTokens } from '@/lib/calc';
+import { site } from '@/lib/site';
+
+const rows = buildCompareRows();
+const verifiedAt = String(CATALOG_VERIFIED_AT).slice(0, 10);
+const officialCount = rows.filter((row) => String(row.confidence) === 'official').length;
+const officialShare = rows.length ? Math.round((officialCount / rows.length) * 100) : 0;
+
+const stats = [
+  { label: 'Priced lanes', value: String(rows.length) },
+  { label: 'Providers', value: String(Object.keys(providers).length) },
+  { label: 'Official prices', value: `${officialShare}%` },
+  { label: 'Catalog verified', value: verifiedAt },
+];
+
+const lanes = rows
+  .filter((row) => typeof row.inputUsd === 'number' && typeof row.outputUsd === 'number')
+  .map((row) => ({
+    provider: row.provider,
+    model: row.model,
+    tier: String(row.tier ?? ''),
+    host: row.host ? String(row.host) : '',
+    input: row.inputUsd,
+    cached: row.cachedUsd ?? null,
+    output: row.outputUsd,
+    confidence: String(row.confidence),
+  }));
+
+const payload = JSON.stringify({
+  lanes,
+  rates: { USD: 1, CHF: USD_TO_CHF, EUR: USD_TO_EUR },
+}).replace(/</g, '\\u003c');
+
+const defaultInput = DEFAULT_WORKLOAD.inputTokens / 1_000_000;
+const defaultOutput = DEFAULT_WORKLOAD.outputTokens / 1_000;
+const defaultCache = 97;
+const currencies = ['USD', 'CHF', 'EUR'];
+---
+
+<BaseLayout>
+  <section class='wrap pb-10 pt-14 md:pt-20'>
+    <h1 class='max-w-3xl text-4xl md:text-6xl'>What LLM APIs actually cost.</h1>
+    <p class='mt-5 max-w-2xl text-lg text-muted'>
+      Set your token volume and cache-hit rate, then see which models are cheapest for that workload. Independent, open source, and free of trackers.
+    </p>
+    <div class='mt-7 flex flex-wrap gap-3'>
+      <a class='btn btn-accent' href='/compare'>Compare all prices</a>
+      <a class='btn' href='/freshness'>Check data freshness</a>
+    </div>
+
+    <dl class='card mt-12 grid grid-cols-2 gap-px overflow-hidden bg-line md:grid-cols-4'>
+      {
+        stats.map((stat) => (
+          <div class='bg-surface px-5 py-4'>
+            <dt class='text-sm text-muted'>{stat.label}</dt>
+            <dd class='num mt-1 text-xl font-medium'>{stat.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class='wrap' aria-labelledby='estimate-title'>
+    <div class='card grid overflow-hidden lg:grid-cols-[20rem_1fr]'>
+      <div class='border-b border-line p-6 lg:border-b-0 lg:border-r'>
+        <h2 id='estimate-title' class='text-xl'>Estimate your workload</h2>
+        <p class='mt-2 text-sm text-muted'>
+          Starts with {formatTokens(DEFAULT_WORKLOAD.inputTokens)} input and {formatTokens(DEFAULT_WORKLOAD.outputTokens)} output tokens, a cache-heavy agent workload.
+        </p>
+
+        <div class='mt-6 space-y-5'>
+          <div>
+            <label class='label' for='est-input'>Input tokens (millions)</label>
+            <input class='field num' id='est-input' type='number' min='0' step='any' inputmode='decimal' value={defaultInput} />
+          </div>
+          <div>
+            <label class='label' for='est-output'>Output tokens (thousands)</label>
+            <input class='field num' id='est-output' type='number' min='0' step='any' inputmode='decimal' value={defaultOutput} />
+          </div>
+          <div>
+            <div class='flex justify-between'>
+              <label class='label' for='est-cache'>Cache-hit rate</label>
+              <output class='num text-sm' id='est-cache-value' for='est-cache'>{defaultCache}%</output>
+            </div>
+            <input class='w-full' id='est-cache' type='range' min='0' max='100' step='1' value={defaultCache} />
+          </div>
+          <div role='group' aria-label='Currency' class='flex gap-2'>
+            {
+              currencies.map((currency) => (
+                <button type='button' class='pill' data-currency={currency} aria-pressed={currency === 'USD' ? 'true' : 'false'}>
+                  {currency}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class='min-w-0 p-6'>
+        <h3 class='text-base'>10 cheapest lanes</h3>
+        <ol id='est-results' class='mt-3 divide-y divide-line'></ol>
+        <noscript><p class='text-sm text-muted'>The estimator needs JavaScript to calculate results.</p></noscript>
+        <p class='mt-4 text-xs text-muted'>
+          Uses base rates. Lanes without a cached price bill every input token at the full input rate. Cache writes, long-context tiers and time-limited discounts are not included. Lower cost does not mean equal quality.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class='wrap mt-10 grid gap-5 lg:grid-cols-[2fr_1fr]'>
+    <div class='card p-7'>
+      <span class='badge'>lab pending</span>
+      <h2 class='mt-4 text-2xl'>Cost per Safe IT Change</h2>
+      <p class='mt-3 max-w-xl text-muted'>
+        Token prices tell you what a call costs, not what a finished job costs. This planned metric counts the full spend behind an IT change that was completed safely, including failed attempts.
+      </p>
+      <a class='btn mt-6' href={site.rangeUrl} rel='noopener noreferrer'>See the range <span aria-hidden='true'>↗</span></a>
+    </div>
+    <div class='card flex flex-col p-7'>
+      <h2 class='text-xl'>Where the prices come from</h2>
+      <p class='mt-3 text-sm text-muted'>Every price is labeled official, derived or estimate, so you can judge how far to trust it.</p>
+      <div class='mt-auto flex flex-wrap gap-4 pt-6 text-sm'>
+        <a class='link' href='/freshness'>Data freshness</a>
+        <a class='link' href='/compare'>All prices</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline type='application/json' id='est-data' set:html={payload} />
+
+  <script>
+    type Currency = 'USD' | 'CHF' | 'EUR';
+
+    interface Lane {
+      provider: string;
+      model: string;
+      tier: string;
+      host: string;
+      input: number;
+      cached: number | null;
+      output: number;
+      confidence: string;
+    }
+
+    const data = JSON.parse(document.getElementById('est-data')?.textContent ?? '{}') as {
+      lanes: Lane[];
+      rates: Record<Currency, number>;
+    };
+    const inputEl = document.getElementById('est-input') as HTMLInputElement;
+    const outputEl = document.getElementById('est-output') as HTMLInputElement;
+    const cacheEl = document.getElementById('est-cache') as HTMLInputElement;
+    const cacheValue = document.getElementById('est-cache-value') as HTMLOutputElement;
+    const results = document.getElementById('est-results') as HTMLOListElement;
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-currency]');
+    const symbols: Record<Currency, string> = { USD: '$', CHF: 'CHF ', EUR: '€' };
+    let currency: Currency = 'USD';
+
+    const readNumber = (el: HTMLInputElement): number => Math.max(0, Number(el.value) || 0);
+
+    const money = (usd: number): string => {
+      const value = usd * data.rates[currency];
+      return (
+        symbols[currency] +
+        value.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: value < 1 ? 4 : 2,
+        })
+      );
+    };
+
+    const element = (tag: string, className: string, text = ''): HTMLElement => {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = text;
+      return node;
+    };
+
+    const render = (): void => {
+      const input = readNumber(inputEl);
+      const output = readNumber(outputEl) / 1000;
+      const hit = readNumber(cacheEl) / 100;
+      cacheValue.textContent = `${cacheEl.value}%`;
+
+      const ranked = data.lanes
+        .map((lane) => ({
+          lane,
+          total:
+            input * (1 - hit) * lane.input +
+            input * hit * (lane.cached ?? lane.input) +
+            output * lane.output,
+        }))
+        .sort((a, b) => a.total - b.total)
+        .slice(0, 10);
+
+      results.replaceChildren(
+        ...ranked.map(({ lane, total }, index) => {
+          const item = element('li', 'flex items-baseline gap-4 py-2.5');
+          const name = element('div', 'min-w-0 flex-1');
+          const meta = [lane.provider, lane.host, lane.tier, lane.confidence].filter(Boolean).join(' · ');
+          name.append(
+            element('div', 'font-medium break-words', lane.model),
+            element('div', 'text-xs text-muted', meta),
+          );
+          item.append(
+            element('span', 'num w-5 text-right text-xs text-muted', String(index + 1)),
+            name,
+            element('span', 'num font-medium whitespace-nowrap', money(total)),
+          );
+          return item;
+        }),
+      );
+    };
+
+    [inputEl, outputEl, cacheEl].forEach((el) => el.addEventListener('input', render));
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        currency = button.dataset.currency as Currency;
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        render();
+      }),
+    );
+    render();
+  </script>
+</BaseLayout>

@@ -1,0 +1,137 @@
+---
+import '@/styles/global.css';
+import { nav, site } from '@/lib/site';
+import { FX_SOURCE, FX_UPDATED_AT, USD_TO_CHF, USD_TO_EUR } from '@/data/fx-rates';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
+const canonical = new URL(path, Astro.site ?? site.url).href;
+const icon =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0a0a0a"/><rect x="7" y="18" width="4.5" height="7" rx="1.5" fill="#c6f432" opacity=".45"/><rect x="13.75" y="13" width="4.5" height="12" rx="1.5" fill="#c6f432" opacity=".75"/><rect x="20.5" y="7" width="4.5" height="18" rx="1.5" fill="#c6f432"/></svg>',
+  );
+---
+
+<!doctype html>
+<html lang='en'>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <meta name='color-scheme' content='light dark' />
+    <title>{pageTitle}</title>
+    <meta name='description' content={description} />
+    <link rel='canonical' href={canonical} />
+    <link rel='icon' type='image/svg+xml' href={icon} />
+    <meta property='og:type' content='website' />
+    <meta property='og:title' content={pageTitle} />
+    <meta property='og:description' content={description} />
+    <meta property='og:url' content={canonical} />
+    <script is:inline>
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (e) {
+        /* Storage unavailable: follow the system theme. */
+      }
+    </script>
+  </head>
+  <body class='flex min-h-dvh flex-col'>
+    <a href='#main' class='btn btn-accent sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:px-4 focus:py-2'>Skip to content</a>
+
+    <header class='sticky top-0 z-40 border-b border-line bg-canvas'>
+      <div class='wrap flex flex-wrap items-center gap-x-6 gap-y-1 py-2.5'>
+        <a href='/' class='flex items-center gap-2.5 font-semibold tracking-tight' aria-label={`${site.name}, home`}>
+          <svg width='26' height='26' viewBox='0 0 32 32' aria-hidden='true' class='shrink-0'>
+            <rect width='32' height='32' rx='7' fill='#0a0a0a'></rect>
+            <rect x='7' y='18' width='4.5' height='7' rx='1.5' fill='#c6f432' fill-opacity='.45'></rect>
+            <rect x='13.75' y='13' width='4.5' height='12' rx='1.5' fill='#c6f432' fill-opacity='.75'></rect>
+            <rect x='20.5' y='7' width='4.5' height='18' rx='1.5' fill='#c6f432'></rect>
+          </svg>
+          <span>TokenMeter <span class='font-normal text-muted'>by Besfort</span></span>
+        </a>
+
+        <nav aria-label='Main' class='-mx-2 flex w-full overflow-x-auto md:ml-auto md:w-auto'>
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm hover:text-ink',
+                  item.href === path ? 'bg-raised font-medium text-ink' : 'text-muted',
+                ]}
+                aria-current={item.href === path ? 'page' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                {item.label}
+                {item.external && <span aria-hidden='true'> ↗</span>}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id='main' class='flex-1'>
+      <slot />
+    </main>
+
+    <footer class='mt-20 border-t border-line text-sm text-muted'>
+      <div class='wrap py-7'>
+        <div class='flex flex-wrap items-center justify-between gap-x-8 gap-y-3'>
+          <nav aria-label='More' class='flex flex-wrap gap-x-6 gap-y-2'>
+            <a class='py-1 hover:text-ink hover:underline underline-offset-4' href='https://besfort.ai/privacy'>Privacy</a>
+            <a class='py-1 hover:text-ink hover:underline underline-offset-4' href='https://besfort.ai/security'>Report a security problem</a>
+            <a class='py-1 hover:text-ink hover:underline underline-offset-4' href='https://besfort.ai/devices'>Devices</a>
+            <a class='py-1 hover:text-ink hover:underline underline-offset-4' href='https://check.besfort.ai'>Check</a>
+            <a class='py-1 hover:text-ink hover:underline underline-offset-4' href='https://github.com/besfort-ai/tokenmeter'>GitHub</a>
+            <a class='py-1 hover:text-ink hover:underline underline-offset-4' href='mailto:hello@besfort.ai'>hello@besfort.ai</a>
+          </nav>
+          <fieldset class='flex w-max rounded-[10px] bg-raised p-[3px] text-xs font-medium' aria-label='Color theme'>
+            <label class='relative cursor-pointer'><input class='peer absolute inset-0 m-0 cursor-pointer opacity-0' type='radio' name='theme' value='auto' checked /><span class='grid min-h-[28px] place-items-center rounded-[7px] px-2.5 text-muted transition peer-checked:bg-surface peer-checked:text-ink peer-checked:shadow-xs peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1'>Auto</span></label>
+            <label class='relative cursor-pointer'><input class='peer absolute inset-0 m-0 cursor-pointer opacity-0' type='radio' name='theme' value='light' /><span class='grid min-h-[28px] place-items-center rounded-[7px] px-2.5 text-muted transition peer-checked:bg-surface peer-checked:text-ink peer-checked:shadow-xs peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1'>Light</span></label>
+            <label class='relative cursor-pointer'><input class='peer absolute inset-0 m-0 cursor-pointer opacity-0' type='radio' name='theme' value='dark' /><span class='grid min-h-[28px] place-items-center rounded-[7px] px-2.5 text-muted transition peer-checked:bg-surface peer-checked:text-ink peer-checked:shadow-xs peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1'>Dark</span></label>
+          </fieldset>
+        </div>
+        <p class='mt-3 text-xs'>
+          <span class='num'>1 USD = {USD_TO_CHF} CHF · {USD_TO_EUR} EUR</span> ({FX_SOURCE}, <time datetime={FX_UPDATED_AT}>{FX_UPDATED_AT}</time>).
+        </p>
+        <p class='mt-1.5 text-xs'>
+          All product names and trademarks belong to their owners. Besfort is independent and not affiliated with, endorsed by or sponsored by any company mentioned here.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const radios = document.querySelectorAll<HTMLInputElement>('input[name="theme"]');
+      let current = 'auto';
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') current = saved;
+      } catch {
+        /* Storage unavailable: follow system theme. */
+      }
+      radios.forEach((radio) => {
+        radio.checked = radio.value === current;
+        radio.addEventListener('change', () => {
+          if (radio.value === 'auto') {
+            delete root.dataset.theme;
+            try { localStorage.removeItem('theme'); } catch {}
+          } else {
+            root.dataset.theme = radio.value;
+            try { localStorage.setItem('theme', radio.value); } catch {}
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title='Page not found' description='This page does not exist.'>
+  <div class='wrap py-28'>
+    <p class='num text-sm text-muted'>404</p>
+    <h1 class='mt-3 text-4xl'>Page not found</h1>
+    <p class='mt-4 max-w-md text-muted'>This address does not match a page here. The calculator and the full price list are both one click away.</p>
+    <div class='mt-7 flex flex-wrap gap-3'>
+      <a class='btn btn-accent' href='/'>Open the calculator</a>
+      <a class='btn' href='/compare'>Compare prices</a>
+    </div>
+  </div>
+</BaseLayout>
