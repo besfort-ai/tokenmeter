@@ -24,17 +24,74 @@ const MAX_PAGES = 15;
 const FETCH_TIMEOUT_MS = 10_000;
 const MAX_REPORT_ITEMS = 60;
 
+function isAsciiWhitespace(ch) {
+  return ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r' || ch === '\f';
+}
+
+function findBlockEnd(lower, openEnd, tagName) {
+  const needle = `</${tagName}`;
+  let idx = openEnd + 1;
+  while (idx < lower.length) {
+    const found = lower.indexOf(needle, idx);
+    if (found === -1) return lower.length;
+    let after = found + needle.length;
+    while (after < lower.length && isAsciiWhitespace(lower[after])) after++;
+    if (after < lower.length && lower[after] === '>') return after + 1;
+    idx = found + needle.length;
+  }
+  return lower.length;
+}
+
 /**
  * Strip scripts, styles, comments, and HTML tags, then collapse whitespace so
  * cosmetic markup changes do not trigger false diffs.
  */
 export function normalizeHtml(html) {
-  return String(html ?? '')
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+  const input = String(html ?? '');
+  const lower = input.toLowerCase();
+  const out = [];
+  let i = 0;
+
+  while (i < input.length) {
+    const lt = input.indexOf('<', i);
+    if (lt === -1) {
+      out.push(input.slice(i));
+      break;
+    }
+    if (lt > i) out.push(input.slice(i, lt));
+
+    if (lower.startsWith('<!--', lt)) {
+      const end = input.indexOf('-->', lt + 4);
+      i = end === -1 ? input.length : end + 3;
+      out.push(' ');
+      continue;
+    }
+
+    const gt = input.indexOf('>', lt + 1);
+    if (gt === -1) break;
+
+    let nameStart = lt + 1;
+    while (nameStart < gt && isAsciiWhitespace(lower[nameStart])) nameStart++;
+    let nameEnd = nameStart;
+    while (
+      nameEnd < gt &&
+      !isAsciiWhitespace(lower[nameEnd]) &&
+      lower[nameEnd] !== '/'
+    ) {
+      nameEnd++;
+    }
+    const tagName = lower.slice(nameStart, nameEnd);
+
+    if (tagName === 'script' || tagName === 'style' || tagName === 'noscript') {
+      i = findBlockEnd(lower, gt, tagName);
+    } else {
+      i = gt + 1;
+    }
+    out.push(' ');
+  }
+
+  return out
+    .join('')
     .replace(/&nbsp;/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -203,9 +260,15 @@ export function extractProviderUrls(sourceText) {
   const urls = new Set();
   for (const match of sourceText.matchAll(/href:\s*"([^"]+)"/g)) {
     const raw = match[1];
-    if (!raw.startsWith('https://')) continue;
-    if (raw.includes('prices.azure.com')) continue;
-    urls.add(raw.split('#')[0]);
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol !== 'https:') continue;
+      if (parsed.hostname === 'prices.azure.com') continue;
+      parsed.hash = '';
+      urls.add(parsed.toString());
+    } catch {
+      continue;
+    }
   }
   return [...urls].sort((a, b) => a.localeCompare(b));
 }
@@ -230,7 +293,21 @@ async function fetchFoundryMeters() {
     if (!res.ok) throw new Error(`Azure Retail Prices API HTTP ${res.status}`);
     const data = await res.json();
     if (Array.isArray(data.Items)) items.push(...data.Items);
-    url = data.NextPageLink || null;
+    const nextLink = data.NextPageLink || null;
+    if (!nextLink) {
+      url = null;
+    } else {
+      try {
+        const parsedNext = new URL(nextLink);
+        url =
+          parsedNext.protocol === 'https:' &&
+          parsedNext.hostname === 'prices.azure.com'
+            ? parsedNext.toString()
+            : null;
+      } catch {
+        url = null;
+      }
+    }
   }
   return normalizeFoundryItems(items);
 }
