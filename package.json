@@ -6,7 +6,7 @@
   "license": "MIT",
   "description": "TokenMeter by Besfort: an independent, open-source, zero-tracker LLM API cost calculator.",
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "astro dev",
@@ -17,14 +17,18 @@
     "sync:fx": "node scripts/sync-fx-and-check.mjs --write"
   },
   "dependencies": {
-    "astro": "^5.7.0"
+    "astro": "^7.5.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@tailwindcss/vite": "^4.1.0",
-    "@types/node": "^22.0.0",
-    "tailwindcss": "^4.1.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5.8.0"
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
   }
 }

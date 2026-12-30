@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
+const pageTitle = title ? `${title} - ${site.name}` : `${site.name}: ${site.tagline}`;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
 const canonical = new URL(path, Astro.site ?? site.url).href;
 const icon =
@@ -102,7 +102,7 @@ const icon =
           </fieldset>
         </div>
         <p class='mt-3 text-xs'>
-          <span class='num'>1 USD = {USD_TO_CHF} CHF · {USD_TO_EUR} EUR</span> ({FX_SOURCE}, <time datetime={FX_UPDATED_AT}>{FX_UPDATED_AT}</time>).
+          <span class='num'>1 USD = {USD_TO_CHF} CHF, {USD_TO_EUR} EUR</span> ({FX_SOURCE}, <time datetime={FX_UPDATED_AT}>{FX_UPDATED_AT}</time>).
         </p>
         <p class='mt-1.5 text-xs'>
           All product names and trademarks belong to their owners. Besfort is independent and not affiliated with, endorsed by or sponsored by any company mentioned here.
