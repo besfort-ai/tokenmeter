@@ -1427,9 +1427,9 @@ export const changelog: ChangelogEntry[] = [
       "No catalog price, cache rate, availability, confidence level, or calculation formula changed in this release. Every figure on the new pages is resolved by the same pricing code that already drives the comparison table.",
     ],
     sources: [
-      { label: "llm-spend — Compare (shareable scenarios, CSV export, shortlist)", href: "/compare" },
-      { label: "llm-spend — Monthly budget planner", href: "/budget" },
-      { label: "llm-spend — Freshness and provenance", href: "/freshness" },
+      { label: "TokenMeter: Compare (shareable scenarios, CSV export, shortlist)", href: "/compare" },
+      { label: "TokenMeter: Monthly budget planner", href: "/budget" },
+      { label: "TokenMeter: Freshness and provenance", href: "/freshness" },
     ],
     sourcesVerifiedOn: "2026-09-02",
   },
@@ -1458,7 +1458,7 @@ export const changelog: ChangelogEntry[] = [
       "The strip is entirely absent when nothing is pinned, and no catalog price, cache rate, availability, confidence level, or calculation formula changed in this release — every figure it shows is read from the same resolved comparison rows each page already computed for its own table or projection, never a second pricing pass.",
     ],
     sources: [
-      { label: "llm-spend — Monthly budget planner (shortlist strip)", href: "/budget" },
+      { label: "TokenMeter: Monthly budget planner (shortlist strip)", href: "/budget" },
     ],
     sourcesVerifiedOn: "2026-09-02",
   },
@@ -1472,7 +1472,7 @@ export const changelog: ChangelogEntry[] = [
       "The initial view shows the top 12 lanes under the active sort instead of forcing every visitor through all 66 rows; the complete filtered catalog remains one action away. On narrow screens those same semantic rows become legible cost cards with no document-level horizontal overflow. No catalog price, availability, confidence level, or calculation formula changed in this release.",
     ],
     sources: [
-      { label: "llm-spend — Compare (decision cockpit)", href: "/compare" },
+      { label: "TokenMeter: Compare (decision cockpit)", href: "/compare" },
     ],
     sourcesVerifiedOn: "2026-08-30",
   },
@@ -2176,13 +2176,13 @@ export const changelog: ChangelogEntry[] = [
     title: "Site launch",
     tag: "launch",
     body: [
-      "llm-spend goes live: Kimi, DeepSeek, GLM, OpenAI / Azure OpenAI, Claude, Gemini, and embeddings, all in USD and CHF (reference 1 USD ≈ 0.805 CHF). Prices measured mostly on Azure AI Foundry, plus direct APIs.",
+      "TokenMeter goes live: Kimi, DeepSeek, GLM, OpenAI / Azure OpenAI, Claude, Gemini, and embeddings, all in USD and CHF (reference 1 USD ≈ 0.805 CHF). Prices measured mostly on Azure AI Foundry, plus direct APIs.",
       "Includes the sticker-price methodology, the cache-economics case study, a workload cost calculator, and the RPM-vs-TPM explainer.",
     ],
     sources: [
-      { label: "llm-spend — Pricing catalog", href: "/" },
-      { label: "llm-spend — Cache economics", href: "/cache-economics" },
-      { label: "llm-spend — Rate limits explained", href: "/rate-limits" },
+      { label: "TokenMeter: Pricing catalog", href: "/" },
+      { label: "TokenMeter: Cache economics", href: "/cache-economics" },
+      { label: "TokenMeter: Rate limits explained", href: "/rate-limits" },
     ],
     sourcesVerifiedOn: "2026-07-21",
   },

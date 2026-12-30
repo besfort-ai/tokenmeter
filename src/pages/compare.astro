@@ -415,7 +415,7 @@ const defaultCache = 97;
       const url = URL.createObjectURL(new Blob([buildCsv()], { type: 'text/csv;charset=utf-8' }));
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'llmspend-prices.csv';
+      link.download = 'tokenmeter-prices.csv';
       document.body.append(link);
       link.click();
       link.remove();

@@ -1,5 +1,5 @@
 /**
- * Core data model for llm-spend.
+ * Core data model for TokenMeter.
  *
  * Every price on the site is a USD-per-million-tokens number attached to a
  * PricingEntry. CHF is always derived at render time (see currency.ts); we never
