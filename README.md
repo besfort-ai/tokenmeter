@@ -2,7 +2,7 @@
 
 Real LLM API pricing in USD, CHF and EUR, including the cache costs that headline prices leave out.
 
-Built with Astro 5, Tailwind CSS v4 and Cloudflare Workers Static Assets.
+Built with Astro 7, Tailwind CSS v4 and Cloudflare Workers Static Assets.
 
 ## What it does
 
@@ -11,11 +11,9 @@ Built with Astro 5, Tailwind CSS v4 and Cloudflare Workers Static Assets.
 - **Confidence markers:** see how well supported each price is.
 - **Dated prices:** every provider file records effective dates, so old data can be found and reviewed.
 
-**Upcoming:** [Cost per Safe IT Change](https://besfort.ai/range), which looks beyond token prices to the cost of completing an IT change safely.
-
 ## Local development
 
-Requires Node.js 22 and npm.
+Requires Node.js 26 and npm.
 
 ```sh
 npm ci
@@ -29,6 +27,7 @@ npm run dev
 | Build for production | `npm run build` |
 | Check provider data | `node scripts/sync-fx-and-check.mjs` |
 | Update FX rates | `node scripts/sync-fx-and-check.mjs --write` |
+| Watch Foundry meters and provider pages | `npm run watch:models` |
 
 ## Deploy
 
@@ -56,16 +55,17 @@ npx wrangler deploy
 
 6. Open a pull request with a link to the pricing source.
 
-## Daily FX sync
+## Daily FX and model watch
 
 A GitHub Actions workflow runs every day at 06:00 UTC and can also be started manually. It:
 
 1. Fetches USD to CHF and USD to EUR reference rates from [Frankfurter](https://frankfurter.dev).
-2. Checks provider files and reports effective dates older than 30 days.
-3. Runs the tests and the production build.
-4. Opens a pull request if the exchange rate files changed.
+2. Polls the Azure Retail Prices API for Microsoft Foundry meters (`eastus2`, `Consumption`) and hashes the official provider pricing pages listed in `src/data/source-links.ts`.
+3. Checks provider files and reports effective dates older than 30 days.
+4. Runs the tests and the production build.
+5. Opens a pull request with a diff report whenever FX rates, Foundry meters, or provider pricing pages change.
 
-The workflow updates exchange rates only. Model prices are updated by hand.
+Model prices in `src/data/providers/*.ts` are never overwritten blindly. Review the diff report in the automated PR before updating provider entries.
 
 If the FX service is unavailable, the existing rates are kept and the script logs a warning. Add `--strict` alongside `--write` to treat this as a failure.
 

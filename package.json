@@ -14,7 +14,8 @@
     "preview": "astro preview",
     "test": "tsx --test \"src/**/*.test.ts\"",
     "check": "astro check",
-    "sync:fx": "node scripts/sync-fx-and-check.mjs --write"
+    "sync:fx": "node scripts/sync-fx-and-check.mjs --write",
+    "watch:models": "node scripts/watch-models.mjs --write"
   },
   "dependencies": {
     "astro": "^7.5.5"

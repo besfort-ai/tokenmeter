@@ -1,0 +1,58 @@
+{
+  "https://ai.google.dev/gemini-api/docs/pricing": {
+    "hash": "bc76b790be6997a34c9cb987aa7357dcaf4135140ddfbfd1d917cc4fc793c027",
+    "length": 60
+  },
+  "https://api-docs.deepseek.com/quick_start/pricing": {
+    "hash": "0d4ccd7ce5825db506277136d76b768c135f7ff13f41e6a857def098bb73a03b",
+    "length": 4146
+  },
+  "https://cohere.com/pricing": {
+    "hash": "a585f5ffc31c93cc19cb24728b1cda10801d434eeeee8f2a5c9f42764b14e424",
+    "length": 12953
+  },
+  "https://developers.openai.com/api/docs/guides/decisions": {
+    "hash": "0e6830971711acf9e71f40dc77fce50d96dde6483366aec33c3539f70dcc3070",
+    "length": 55386
+  },
+  "https://docs.mistral.ai/inference/pricing": {
+    "hash": "c5690ec2debf47f35b52b69e76b5aaccc2dd53d5504107ff07b03797adf42507",
+    "length": 4777
+  },
+  "https://docs.perplexity.ai/docs/getting-started/pricing": {
+    "hash": "814d0dbdebb8bec3f1c191ef29aeb06827c780627ac1d39785b4c789c9ee93cd",
+    "length": 225649
+  },
+  "https://docs.x.ai/developers/pricing": {
+    "hash": "11911abefc4c474ee81ce2d6a335c4d463b7349ea608438a5e145b5adec671da",
+    "length": 11636
+  },
+  "https://docs.z.ai/guides/overview/pricing": {
+    "hash": "f2a8b72de048ded155035a0d3ac7e3e896abc88ec42a99de7c3578f4cac2d907",
+    "length": 43153
+  },
+  "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-thinking": {
+    "hash": "80f02f9de39dbb638fdc1c54263cc235f238cdd7e233ede7db456137a9bc23c1",
+    "length": 23566
+  },
+  "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision": {
+    "hash": "ac93ef87839f461dd24b9b52b2a1c8349163bd8ee9dd7f0d907469fc22ff9274",
+    "length": 20629
+  },
+  "https://platform.claude.com/docs/en/about-claude/pricing": {
+    "hash": "96e8e9bd4051f6082f74b7f0c52c02ed6e9467c2bd9b4213186468cc7feaaab5",
+    "length": 32905
+  },
+  "https://platform.kimi.ai/docs/pricing/chat-k3": {
+    "hash": "a612d4768f8a3a0edce476eced6b27082af161fc0d6ba180756cfc024dca12f9",
+    "length": 156661
+  },
+  "https://platform.minimax.io/docs/guides/pricing-paygo": {
+    "hash": "823e4ff09c651b2588192aa11a33247f437c6080a4518db7e90d08197e51a6bc",
+    "length": 126521
+  },
+  "https://www.alibabacloud.com/help/en/model-studio/model-pricing": {
+    "hash": "e28e8686693dd6ad4ca1ec9545c390e1239e7504bd77ccb1b6ff4fca59b43191",
+    "length": 140396
+  }
+}
