@@ -45,7 +45,7 @@ const currencies = ['USD', 'CHF', 'EUR'];
 
 <BaseLayout>
   <section class='wrap pb-10 pt-14 md:pt-20'>
-    <h1 class='max-w-3xl text-4xl md:text-6xl'>What LLM APIs actually cost.</h1>
+    <h1 class='max-w-3xl text-4xl md:text-6xl'>What LLM APIs actually cost</h1>
     <p class='mt-5 max-w-2xl text-lg text-muted'>
       Set your token volume and cache-hit rate, then see which models are cheapest for that workload. Independent, open source, and free of trackers.
     </p>
@@ -113,19 +113,13 @@ const currencies = ['USD', 'CHF', 'EUR'];
     </div>
   </section>
 
-  <section class='wrap mt-10 grid gap-5 lg:grid-cols-[2fr_1fr]'>
-    <div class='card p-7'>
-      <span class='badge'>lab pending</span>
-      <h2 class='mt-4 text-2xl'>Cost per Safe IT Change</h2>
-      <p class='mt-3 max-w-xl text-muted'>
-        Token prices tell you what a call costs, not what a finished job costs. This planned metric counts the full spend behind an IT change that was completed safely, including failed attempts.
-      </p>
-      <a class='btn mt-6' href={site.rangeUrl} rel='noopener noreferrer'>See the range <span aria-hidden='true'>↗</span></a>
-    </div>
-    <div class='card flex flex-col p-7'>
-      <h2 class='text-xl'>Where the prices come from</h2>
-      <p class='mt-3 text-sm text-muted'>Every price is labeled official, derived or estimate, so you can judge how far to trust it.</p>
-      <div class='mt-auto flex flex-wrap gap-4 pt-6 text-sm'>
+  <section class='wrap mt-10'>
+    <div class='card flex flex-wrap items-center justify-between gap-6 p-7'>
+      <div>
+        <h2 class='text-xl'>Where the prices come from</h2>
+        <p class='mt-2 max-w-2xl text-sm text-muted'>Every price is labeled official, derived or estimate, so you can judge how far to trust it.</p>
+      </div>
+      <div class='flex flex-wrap gap-4 text-sm'>
         <a class='link' href='/freshness'>Data freshness</a>
         <a class='link' href='/compare'>All prices</a>
       </div>

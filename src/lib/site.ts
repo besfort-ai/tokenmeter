@@ -13,7 +13,6 @@ export const site = {
   url: 'https://tokenmeter.besfort.ai',
   author: 'Besfort',
   authorUrl: 'https://besfort.ai',
-  rangeUrl: 'https://besfort.ai/range',
   license: 'MIT',
 } as const;
 
@@ -22,5 +21,4 @@ export const nav: NavItem[] = [
   { href: '/compare', label: 'Compare' },
   { href: '/freshness', label: 'Freshness' },
   { href: '/changelog', label: 'Changelog' },
-  { href: 'https://besfort.ai/range', label: 'Range', external: true },
 ];

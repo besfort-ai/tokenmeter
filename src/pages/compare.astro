@@ -121,7 +121,6 @@ const defaultCache = 97;
                 </th>
               ))
             }
-            <th scope='col'>Safe Change $ (/range)</th>
           </tr>
         </thead>
         <tbody id='rows'></tbody>
@@ -315,9 +314,8 @@ const defaultCache = 97;
         <td class='num right'>${money(row.outputUsd)}</td>
         <td class='num right font-medium'>${money(total(row))}</td>
         <td><span class='num block text-xs'>${escapeHtml(row.effectiveDate || '—')}</span><span class='text-xs text-muted'>${escapeHtml(row.confidence)}</span></td>
-        <td><a class='badge hover:text-ink' href='https://besfort.ai/range' rel='noopener noreferrer'>lab pending ↗</a></td>
       </tr>
-      <tr id='detail-${index}' class='bg-raised' ${open ? '' : 'hidden'}><td colspan='8'>${detailHtml(row)}</td></tr>`;
+      <tr id='detail-${index}' class='bg-raised' ${open ? '' : 'hidden'}><td colspan='7'>${detailHtml(row)}</td></tr>`;
     };
 
     const render = (): void => {
@@ -326,7 +324,7 @@ const defaultCache = 97;
       byId('result-count').textContent = `${rows.length} of ${data.rows.length} prices`;
       tbody.innerHTML = rows.length
         ? rows.map(rowHtml).join('')
-        : `<tr><td colspan='8' class='text-muted'>No prices match these filters. Clear the search or choose All.</td></tr>`;
+        : `<tr><td colspan='7' class='text-muted'>No prices match these filters. Clear the search or choose All.</td></tr>`;
 
       document.querySelectorAll<HTMLElement>('[data-column]').forEach((header) => {
         const active = header.dataset.column === sortKey;
