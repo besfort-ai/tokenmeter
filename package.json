@@ -17,7 +17,7 @@
     "sync:fx": "node scripts/sync-fx-and-check.mjs --write"
   },
   "dependencies": {
-    "astro": "^5.7.0"
+    "astro": "^7.4.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
