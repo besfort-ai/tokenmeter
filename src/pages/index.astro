@@ -157,15 +157,23 @@ const currencies = ['USD', 'CHF', 'EUR'];
 
     const readNumber = (el: HTMLInputElement): number => Math.max(0, Number(el.value) || 0);
 
-    const money = (usd: number): string => {
+    const money = (usd: number, digits: number): string => {
       const value = usd * data.rates[currency];
       return (
         symbols[currency] +
         value.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: value < 1 ? 4 : 2,
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits,
         })
       );
+    };
+
+    const scopeLabel = (lane: Lane): string => {
+      const raw = `${lane.host ?? ''} ${lane.tier ?? ''}`.toLowerCase();
+      if (raw.includes('datazone') || raw.includes('data zone') || raw.includes('data-zone')) return 'DataZone';
+      if (raw.includes('global')) return 'Global';
+      if (raw.includes('regional') || raw.includes('direct')) return 'Direct';
+      return lane.host ? lane.host : 'Direct';
     };
 
     const element = (tag: string, className: string, text = ''): HTMLElement => {
@@ -192,19 +200,28 @@ const currencies = ['USD', 'CHF', 'EUR'];
         .sort((a, b) => a.total - b.total)
         .slice(0, 10);
 
+      const convertedMin = ranked.length ? ranked[0].total * data.rates[currency] : 0;
+      const digits = convertedMin > 0 && convertedMin < 1 ? 4 : 2;
+
       results.replaceChildren(
         ...ranked.map(({ lane, total }, index) => {
-          const item = element('li', 'flex items-baseline gap-4 py-2.5');
+          const item = element('li', 'flex items-baseline gap-3 sm:gap-4 py-2.5');
           const name = element('div', 'min-w-0 flex-1');
-          const meta = [lane.provider, lane.host, lane.tier, lane.confidence].filter(Boolean).join(' · ');
+          const titleRow = element('div', 'flex flex-wrap items-center gap-x-2 gap-y-0.5');
+          titleRow.append(
+            element('span', 'font-medium break-words', lane.model),
+            element('span', 'inline-flex items-center rounded-full border border-line bg-raised px-2 py-0.5 text-[11px] font-medium text-muted', scopeLabel(lane)),
+          );
+          const conf = lane.confidence && lane.confidence.toLowerCase() !== 'official' ? lane.confidence : '';
+          const meta = [lane.provider, lane.host, lane.tier, conf].filter(Boolean).join(' · ');
           name.append(
-            element('div', 'font-medium break-words', lane.model),
+            titleRow,
             element('div', 'text-xs text-muted', meta),
           );
           item.append(
-            element('span', 'num w-5 text-right text-xs text-muted', String(index + 1)),
+            element('span', 'num min-w-[2ch] shrink-0 text-right text-xs text-muted tabular-nums', String(index + 1)),
             name,
-            element('span', 'num font-medium whitespace-nowrap', money(total)),
+            element('span', 'num font-medium whitespace-nowrap tabular-nums', money(total, digits)),
           );
           return item;
         }),
