@@ -54,10 +54,10 @@ const upcoming = rows
   .sort((a, b) => a.date.localeCompare(b.date));
 ---
 
-<BaseLayout title='Data freshness' description='When the TokenMeter price catalog was last verified, how confident each price is, and which scheduled changes are coming.'>
+<BaseLayout title='Data freshness' description='When the TokenMeter price catalog was last verified, the source level of each price, and upcoming scheduled changes.'>
   <div class='wrap pt-12'>
     <h1 class='text-3xl md:text-4xl'>Data freshness</h1>
-    <p class='mt-3 max-w-2xl text-muted'>When the catalog was last verified, how each price was sourced, and which changes are scheduled.</p>
+    <p class='mt-3 max-w-2xl text-muted'>When the catalog was last verified, the source level of each price, and scheduled changes.</p>
 
     <div class='mt-8 grid gap-5 lg:grid-cols-2'>
       <section class='card p-6' aria-labelledby='verified-title' id='verification' data-verified={verifiedAt}>
