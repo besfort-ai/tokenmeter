@@ -57,27 +57,15 @@ npx wrangler deploy
 
 ## Daily FX and model watch
 
-A GitHub Actions workflow runs every day at 06:00 UTC and can also be started manually. It:
-
-1. Fetches USD to CHF and USD to EUR reference rates from [Frankfurter](https://frankfurter.dev).
-2. Polls the Azure Retail Prices API for Microsoft Foundry meters (`eastus2`, `Consumption`) and hashes the official provider pricing pages listed in `src/data/source-links.ts`.
-3. Checks provider files and reports effective dates older than 30 days.
-4. Runs the tests and the production build.
-5. Opens a pull request with a diff report whenever FX rates, Foundry meters, or provider pricing pages change.
-
-Model prices in `src/data/providers/*.ts` are never overwritten blindly. Review the diff report in the automated PR before updating provider entries.
-
-If the FX service is unavailable, the existing rates are kept and the script logs a warning. Add `--strict` alongside `--write` to treat this as a failure.
-
-To let the workflow open pull requests, enable **Allow GitHub Actions to create and approve pull requests** in the repository's Actions settings.
+A daily GitHub Actions workflow (06:00 UTC) refreshes USD to CHF/EUR rates from [Frankfurter](https://frankfurter.dev), checks Azure Retail Prices and official pricing pages listed in `src/data/source-links.ts`, flags entries older than 30 days, runs tests and build, and opens a PR with a diff report when changes are detected. Provider prices require review before merge.
 
 ## Accuracy
 
-Prices and exchange rates are for information only. Check the provider's official pricing before making purchasing decisions. Your bill may differ because of taxes, discounts, regional pricing or your bank's exchange rate.
+Prices change without notice; verify with each provider before purchasing. Provided as-is. Your bill may differ because of taxes, discounts, regional pricing or your bank's exchange rate.
 
 ## License
 
-Released under the MIT License.
+Released under the MIT License. The Inter and JetBrains Mono fonts are under the SIL Open Font License; see [public/fonts/OFL.txt](public/fonts/OFL.txt).
 
 ## Trademark disclaimer
 
