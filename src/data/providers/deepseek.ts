@@ -62,7 +62,7 @@ export const deepseek: Provider = {
       contextWindow: 1_000_000,
       confidence: "official",
       notes:
-        "First-party published cache-hit, cache-miss, and output rates after the 75% direct price cut. Peak/off-peak billing began 2026-08-16 16:00 UTC (peak 01:00-04:00 & 06:00-10:00 UTC, Monday to Friday, excluding Chinese public holidays): off-peak $0.022/$0.66/$1.98, peak $0.044/$1.32/$3.96 — see the changelog for detail. DeepSeek's current API docs say this model remains available after 2026-09-14 with billing unchanged.",
+        "First-party published cache-hit, cache-miss, and output rates after the 75% direct price cut. Peak/off-peak billing began 2026-08-16 16:00 UTC (peak 01:00-04:00 & 06:00-10:00 UTC, Monday to Friday, excluding Chinese public holidays): off-peak $0.022/$0.66/$1.98, peak $0.044/$1.32/$3.96, see the changelog for detail. DeepSeek's current API docs say this model remains available after 2026-09-14 with billing unchanged.",
       sourceNote:
         "DeepSeek's own direct (non-cloud-resold) API pricing, including the published cached-input rate. The API Quick Start and Models & Pricing pages, re-read 2026-09-12, state that V4 Pro service continues after September 14, 2026 with billing unchanged; the September 10 launch article still carries the earlier automatic-reroute notice, so the catalog keeps this V4 Pro lane separate and documents the conflict.",
       effectiveDate: CAPTURED,
@@ -240,7 +240,7 @@ export const deepseek: Provider = {
       notes:
         "First-party Foundry Data Zone deployment: the Global rate x1.10, rounded up to the meter's precision on every dimension. The Fireworks-hosted Data Zone lane below undercuts both this and Global.",
       sourceNote:
-        "Azure Retail Prices API, product \"Azure Deepseek Models\": 'V4 Flash Inp DZ Tokens' $0.00021/1K, 'V4 Flash cached DZ Tokens' $0.000031/1K, 'V4 Flash Outp DZ Tokens' $0.00056/1K, uniform across 22 commercial regions. Captured 2026-08-22. Each figure is the Global rate x1.10 rounded up ($0.19 to $0.209 to $0.21; $0.028 to $0.0308 to $0.031; $0.51 to $0.561 to $0.56). The two US-Gov regions price higher, as they do across this whole product; the commercial majority is used here. Microsoft separately publishes a 'V4 Flash 0731' meter set for the newer snapshot at $0.44/$0.014/$1.32 Global — this row tracks the plain 'V4 Flash' meters.",
+        "Azure Retail Prices API, product \"Azure Deepseek Models\": 'V4 Flash Inp DZ Tokens' $0.00021/1K, 'V4 Flash cached DZ Tokens' $0.000031/1K, 'V4 Flash Outp DZ Tokens' $0.00056/1K, uniform across 22 commercial regions. Captured 2026-08-22. Each figure is the Global rate x1.10 rounded up ($0.19 to $0.209 to $0.21; $0.028 to $0.0308 to $0.031; $0.51 to $0.561 to $0.56). The two US-Gov regions price higher, as they do across this whole product; the commercial majority is used here. Microsoft separately publishes a 'V4 Flash 0731' meter set for the newer snapshot at $0.44/$0.014/$1.32 Global, this row tracks the plain 'V4 Flash' meters.",
       effectiveDate: "2026-08-22",
     },
     {
@@ -252,7 +252,7 @@ export const deepseek: Provider = {
       outputUsd: 0.31,
       confidence: "official",
       notes:
-        "The cheapest DeepSeek lane on Foundry, and cheaper than the Global tier — an inversion of the usual pattern, because this is a different host undercutting the first-party listing rather than a tier discount.",
+        "The cheapest DeepSeek lane on Foundry, and cheaper than the Global tier, an inversion of the usual pattern, because this is a different host undercutting the first-party listing rather than a tier discount.",
       sourceNote:
         "Azure Retail Prices API, product \"Azure Fireworks Models\": 'FW Deepseek-v4-Flash In DZ Tokens' $0.00015/1K, 'FW Deepseek-v4-Flash Cd In DZ Tokens' $0.00003/1K, 'FW Deepseek-v4-Flash Opt DZ Tokens' $0.00031/1K, effective 2026-08-01, uniform across all 20 commercial Data Zone regions with no US-Gov or rounding outlier. Captured 2026-08-22. Fireworks prices its own hosting, so this is not a multiple of DeepSeek's or Microsoft's rate, and the meter names no model snapshot. Microsoft Learn's Fireworks catalog, read 2026-11-10, lists FW-DeepSeek-V4.1-Flash as GA in Data Zone and the V4-Flash-0731 snapshot as retired, but does not list a plain FW V4 Flash model. These meters are still current in the November 10 feed; recheck which model they bill.",
       effectiveDate: "2026-08-22",
@@ -284,7 +284,7 @@ export const deepseek: Provider = {
       title: "V4 Flash: Data Zone can be cheaper than Global",
       tone: "insight",
       body: [
-        "Data Zone is normally the premium tier — it pins routing to a geography and charges about 10% for it. V4 Flash breaks that. Microsoft's own Data Zone deployment does follow the rule ($0.21 / CHF 0.17 input against $0.19 / CHF 0.15 Global), but the Fireworks-hosted Data Zone listing bills $0.15 / CHF 0.12 input and $0.31 / CHF 0.25 output — below the Global tier on every dimension, and the cheapest DeepSeek lane on Foundry.",
+        "Data Zone is normally the premium tier: it pins routing to a geography and charges about 10% for it. V4 Flash breaks that. Microsoft's own Data Zone deployment does follow the rule ($0.21 / CHF 0.17 input against $0.19 / CHF 0.15 Global), but the Fireworks-hosted Data Zone listing bills $0.15 / CHF 0.12 input and $0.31 / CHF 0.25 output, below the Global tier on every dimension, and the cheapest DeepSeek lane on Foundry.",
         "The reason is that these are different sellers, not different tiers of one seller. Comparing tier labels across hosts tells you nothing about price; compare the meters. If you were going to accept Data Zone routing anyway, the Fireworks lane is strictly cheaper than staying on Global.",
       ],
     },

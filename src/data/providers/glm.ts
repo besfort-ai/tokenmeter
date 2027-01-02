@@ -9,7 +9,7 @@ export const glm: Provider = {
   tagline: "GLM-5.4 ($1.40/$4.40) joins Z.ai direct; GLM-5.3 remains the Fireworks-hosted Foundry lane.",
   intro: [
     "GLM-5.3-Flash remains the cheapest 5.x multimodal direct lane: Z.ai's native model is listed at $0.15/M input, $0.03/M cached input and $0.50/M output. Its faster FlashX sibling is now live at $0.37/$0.075/$1.25 and keeps the same 1M-token window and 128K max output. Flash remains 50% off only in the historical launch window already modeled below; FlashX is a separate direct API variant with no Foundry meter.",
-    "GLM-5.3 is now also resold through Fireworks on Microsoft Foundry: Global is $1.75/$0.325/$5.50 per M and Data Zone is $2.10/$0.39/$6.60 (input/cached/output). Z.ai direct remains $1.40/$0.26/$4.40, and the model keeps a 1M-token window with 128K max output and always-enabled reasoning — three effort levels (low, high, max) rather than an on/off toggle.",
+    "GLM-5.3 is now also resold through Fireworks on Microsoft Foundry: Global is $1.75/$0.325/$5.50 per M and Data Zone is $2.10/$0.39/$6.60 (input/cached/output). Z.ai direct remains $1.40/$0.26/$4.40, and the model keeps a 1M-token window with 128K max output and always-enabled reasoning, three effort levels (low, high, max) rather than an on/off toggle.",
     "Z.ai direct still prices GLM-5.1 and GLM-5.2 at the same $1.40/$0.26/$4.40 as GLM-5.3, so those older rows were removed. The original GLM-5 remains the cheapest full-size direct lane at $1.00/$0.20/$3.20, with a 200K window.",
     "Microsoft Learn lists Fireworks pay-per-token GLM-5, GLM-5.1, and GLM-5.2 on Foundry as retired on June 2, August 7, and October 8, 2026, respectively. GLM-5.3 replaces them there. Their older retail meters remain in the Azure price feed, but the catalog no longer lists them as deployable Foundry lanes.",
   ],
@@ -101,9 +101,9 @@ export const glm: Provider = {
       contextWindow: 1_000_000,
       maxOutput: 128_000,
       confidence: "official",
-      notes: "Prices identically to GLM-5.1 and GLM-5.2 on all three dimensions. Keeps the family's 1M-token window with 128K max output, and always runs with reasoning enabled — three effort levels (low, high, max); disabling reasoning is not supported.",
+      notes: "Prices identically to GLM-5.1 and GLM-5.2 on all three dimensions. Keeps the family's 1M-token window with 128K max output, and always runs with reasoning enabled, with three effort levels (low, high, max); disabling reasoning is not supported.",
       sourceNote:
-        "Z.ai official pricing page (docs.z.ai/guides/overview/pricing), captured 2026-08-19: $1.40/M input, $0.26/M cached input, $4.40/M output per 1M tokens, USD — identical to GLM-5.1 and GLM-5.2. The model guide (docs.z.ai/guides/llm/glm-5.3) lists a 1M-token window, 128K max output, and reasoning always enabled with three effort levels (low, high, max). A full Azure Retail Prices API sweep on 2026-08-19 (29,405 rows) found no Foundry meter for GLM 5.3, so this direct-API row is the only lane.",
+        "Z.ai official pricing page (docs.z.ai/guides/overview/pricing), captured 2026-08-19: $1.40/M input, $0.26/M cached input, $4.40/M output per 1M tokens, USD, identical to GLM-5.1 and GLM-5.2. The model guide (docs.z.ai/guides/llm/glm-5.3) lists a 1M-token window, 128K max output, and reasoning always enabled with three effort levels (low, high, max). A full Azure Retail Prices API sweep on 2026-08-19 (29,405 rows) found no Foundry meter for GLM 5.3, so this direct-API row is the only lane.",
       effectiveDate: "2026-08-19",
     },
     {

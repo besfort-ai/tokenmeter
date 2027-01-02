@@ -8,7 +8,7 @@ export const mistral: Provider = {
   intro: [
     "On November 5, the live Standard pricing table and model card list Large 4 at $0.70/$0.07/$2.10 per M input/cached-input/output. Batch is $0.35/$0.035/$1.05 and Priority is $1.225/$0.1225/$3.675. November 5 is the first verified date of these current rates, not an asserted price-change date.",
     "Mistral Large 4 entered public preview on October 6, 2026. Mistral's October 6 changelog says its 50% launch offer lasts two weeks. The live API pricing page displayed the published Standard list rates on October 20, confirming the catalog's October 20 date-level transition; Mistral does not publish the exact cutoff time.",
-    "Microsoft Foundry lists Mistral Large 4 in Preview at $0.70/$0.07/$2.10 per M on Global Standard, $0.77/$0.077/$2.31 in US Data Zone, and $0.84/$0.084/$2.52 in EU Data Zone (verified 2026-12-21 on Microsoft Learn and azure.microsoft.com/en-us/pricing/details/ai-foundry-models/mistral-ai/). Azure Retail Prices still has zero Mistral Large 4 meters.",
+    "Microsoft Foundry lists Mistral Large 4 in Preview at $0.70/$0.07/$2.10 per M on Global Standard, $0.77/$0.077/$2.31 in US Data Zone, and $0.84/$0.084/$2.52 in EU Data Zone (verified 2027-01-02 against the 'Large 4' meters in the Azure Retail Prices API).",
     "Mistral deprecated Medium 3.5 on October 31, 2026, named Large 4 as its replacement, and removed it from the pricing table, so its Direct and Foundry rows were removed. (Mistral OCR 4 is billed per page rather than per token, so it is out of this catalog's scope.)",
   ],
   entries: [
@@ -24,7 +24,7 @@ export const mistral: Provider = {
       notes:
         "Public Preview Open (v26.10). Current published rates first verified November 5: Standard $0.70/$0.07/$2.10, Batch $0.35/$0.035/$1.05, Priority $1.225/$0.1225/$3.675 per M. Historical launch and October 20 rates remain date-scoped.",
       sourceNote:
-        "Mistral's official model card identifies the public-preview model ID `mistral-large-4` and 1M-token context. The live API pricing page, checked through its Standard, Batch, and Priority options on 2026-10-20, displays the published list rates. Mistral's October 6 changelog says the launch offer is 50% off for two weeks but does not publish an exact cutoff time; the catalog uses October 20 as the date-level boundary, 14 days after the release date. The full Azure Retail Prices feed checked 2026-10-20 has no Mistral Large 4 meter, so no Foundry per-token rate is inferred.",
+        "Mistral's official model card identifies the public-preview model ID `mistral-large-4` and 1M-token context. The live API pricing page, checked through its Standard, Batch, and Priority options on 2026-10-20, displays the published list rates. Mistral's October 6 changelog says the launch offer is 50% off for two weeks but does not publish an exact cutoff time; the catalog uses October 20 as the date-level boundary, 14 days after the release date.",
       effectiveDate: "2026-10-06",
       variants: [
         {
@@ -132,7 +132,7 @@ export const mistral: Provider = {
       notes:
         "Foundry Global Standard matches Mistral's current direct Standard rate. Microsoft publishes a cached-input rate for this model.",
       sourceNote:
-        "Microsoft's Foundry post on Mistral Large 4, first published 2026-10-29 and updated 2026-11-11 (version 2.0) with a pricing table, lists Global Standard at $0.70/$0.07/$2.10 per M input/cache/output. The post says the model is deployable in Sweden Central for Global Standard and EU DataZone. Microsoft Learn's region table lists `mistral-large-4-latest` for Global Standard. The full Azure Retail Prices feed captured 2026-11-17 has no Mistral Large 4 meter yet, so the rate comes from Microsoft's table rather than a billing meter.",
+        "Microsoft's Foundry post on Mistral Large 4, first published 2026-10-29 and updated 2026-11-11 (version 2.0) with a pricing table, lists Global Standard at $0.70/$0.07/$2.10 per M input/cache/output. The post says the model is deployable in Sweden Central for Global Standard and EU DataZone. Microsoft Learn's region table lists `mistral-large-4-latest` for Global Standard. The Azure Retail Prices meters 'Large 4 Inp Glbl Tokens', 'Large 4 Cached Glbl Tokens' and 'Large 4 Outp Glbl Tokens' in eastus2 and swedencentral, checked 2027-01-02, show the same rates.",
       effectiveDate: "2026-11-11",
     },
     {
@@ -147,7 +147,7 @@ export const mistral: Provider = {
       notes:
         "US Data Zone at 1.10x Global. The post names Sweden Central as the deployment region.",
       sourceNote:
-        "Microsoft's Foundry post on Mistral Large 4, first published 2026-10-29 and updated 2026-11-11 (version 2.0) with a pricing table, lists US DataZone at $0.77/$0.077/$2.31 per M input/cache/output. The post says the model is deployable in Sweden Central for Global Standard and EU DataZone. Microsoft Learn's region table lists `mistral-large-4-latest` for Global Standard. The full Azure Retail Prices feed captured 2026-11-17 has no Mistral Large 4 meter yet, so the rate comes from Microsoft's table rather than a billing meter.",
+        "Microsoft's Foundry post on Mistral Large 4, first published 2026-10-29 and updated 2026-11-11 (version 2.0) with a pricing table, lists US DataZone at $0.77/$0.077/$2.31 per M input/cache/output. The post says the model is deployable in Sweden Central for Global Standard and EU DataZone. Microsoft Learn's region table lists `mistral-large-4-latest` for Global Standard. The Azure Retail Prices meters 'Large 4 Inp DZ Tokens', 'Large 4 Cached DZ Tokens' and 'Large 4 Outp DZ Tokens' in eastus2, checked 2027-01-02, show the same rates.",
       effectiveDate: "2026-11-11",
     },
     {
@@ -162,7 +162,7 @@ export const mistral: Provider = {
       notes:
         "EU Data Zone at 1.20x Global, Microsoft's premium for models launched after September 1, 2026.",
       sourceNote:
-        "Microsoft's Foundry post on Mistral Large 4, first published 2026-10-29 and updated 2026-11-11 (version 2.0) with a pricing table, lists EU DataZone at $0.84/$0.084/$2.52 per M input/cache/output. The post says the model is deployable in Sweden Central for Global Standard and EU DataZone. Microsoft Learn's region table lists `mistral-large-4-latest` for Global Standard. The full Azure Retail Prices feed captured 2026-11-17 has no Mistral Large 4 meter yet, so the rate comes from Microsoft's table rather than a billing meter.",
+        "Microsoft's Foundry post on Mistral Large 4, first published 2026-10-29 and updated 2026-11-11 (version 2.0) with a pricing table, lists EU DataZone at $0.84/$0.084/$2.52 per M input/cache/output. The post says the model is deployable in Sweden Central for Global Standard and EU DataZone. Microsoft Learn's region table lists `mistral-large-4-latest` for Global Standard. The Azure Retail Prices meters 'Large 4 Inp DZ Tokens', 'Large 4 Cached DZ Tokens' and 'Large 4 Outp DZ Tokens' in swedencentral, checked 2027-01-02, show the same rates.",
       effectiveDate: "2026-11-11",
     },
   ],

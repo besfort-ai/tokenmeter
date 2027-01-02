@@ -4,10 +4,10 @@ export const gemini: Provider = {
   slug: "gemini",
   name: "Gemini",
   org: "Google",
-  tagline: "Gemini 4 Carbon ($4/$20), Neon ($3/$15), and Helium ($1.50/$7.50). Flash promos end December 31.",
+  tagline: "Gemini 4 Carbon ($4/$20), Neon ($3/$15), and Helium ($1.50/$7.50). Flash promos ended December 31, 2026.",
   intro: [
     "Google released Gemini Helium (GA December 18, 2026) as the successor to Gemini 4 Hydrogen at the same $1.50/$0.075/$7.50 per M rate, and Gemini 4 Neon (GA November 18, 2026) at $3/$0.15/$15 per M. Gemini 4 Carbon moved to its post-introductory $4/$0.20/$20 per M rate on December 1. Gemini 4 Argon was deprecated and auto-routes to Carbon at Carbon's rates as of December 15, 2026.",
-    "Batch and Flex are half of Standard; Priority is 1.8x. Gemini 4 models currently use implicit caching only (95% discount); Google announced 1.25x cache-write charges effective January 12, 2027. Gemini 3.8 and 3.6 Flash keep their $0.75/$0.075/$3.75 promo through December 31, 2026, reverting to $1.50/$0.15/$7.50 on January 1, 2027.",
+    "Batch and Flex are half of Standard; Priority is 1.8x. Gemini 4 models currently use implicit caching only (95% discount); Google announced 1.25x cache-write charges effective January 12, 2027. Gemini 3.8 and 3.6 Flash returned to $1.50/$0.15/$7.50 on January 1, 2027, after a $0.75/$0.075/$3.75 promo.",
   ],
   entries: [
     {
@@ -416,7 +416,7 @@ export const gemini: Provider = {
       notes:
         "Promotional rate (50% off standard pricing) through 2026-12-31; reverts to $1.50/$0.15/$7.50 per M on 2027-01-01.",
       sourceNote:
-        "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-14; page stamped \"Last updated 2026-08-13 UTC\" and publishes the reversion date inline per price cell, verbatim: \"$0.75 through December 31, 2026.$1.50 starting January 1, 2027.\" Also bills a separate cache-storage dimension at $1.00 per 1M tokens per hour, not modeled by this schema. Batch/Flex bill at exactly 50% of Standard and Priority at exactly 1.8x, in both the current and post-reversion periods — now modeled as service-tier variants below.",
+        "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-14; page stamped \"Last updated 2026-08-13 UTC\" and publishes the reversion date inline per price cell, verbatim: \"$0.75 through December 31, 2026.$1.50 starting January 1, 2027.\" Also bills a separate cache-storage dimension at $1.00 per 1M tokens per hour, not modeled by this schema. Batch/Flex bill at exactly 50% of Standard and Priority at exactly 1.8x, in both the current and post-reversion periods, now modeled as service-tier variants below.",
       effectiveDate: "2026-08-14",
       variants: [
         {
@@ -437,7 +437,7 @@ export const gemini: Provider = {
           outputUsd: 1.875,
           confidence: "official",
           sourceNote:
-            "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-15 via direct table DOM read (querySelectorAll('table') + textContent — this page's pricing tables live inside collapsed accordion/tab panels that document.body.innerText silently omits, a known trap on this exact page). The Gemini 3.6 Flash \"Batch\" tab publishes $0.375/M input, $0.0375/M cached, $1.875/M output through December 31, 2026 — exactly 50% of Standard, identical to 3.7 Flash's Batch tier.",
+            "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-15 via direct table DOM read (querySelectorAll('table') + textContent, this page's pricing tables live inside collapsed accordion/tab panels that document.body.innerText silently omits, a known trap on this exact page). The Gemini 3.6 Flash \"Batch\" tab publishes $0.375/M input, $0.0375/M cached, $1.875/M output through December 31, 2026, exactly 50% of Standard, identical to 3.7 Flash's Batch tier.",
         },
         {
           label: "Batch (from 2027)",
@@ -447,7 +447,7 @@ export const gemini: Provider = {
           outputUsd: 3.75,
           confidence: "official",
           sourceNote:
-            "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-15 via direct table DOM read. The Gemini 3.6 Flash \"Batch\" tab publishes $0.75/M input, $0.075/M cached, $3.75/M output starting January 1, 2027 — exactly 50% of Standard's post-reversion rate.",
+            "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-15 via direct table DOM read. The Gemini 3.6 Flash \"Batch\" tab publishes $0.75/M input, $0.075/M cached, $3.75/M output starting January 1, 2027, exactly 50% of Standard's post-reversion rate.",
         },
         {
           label: "Flex",
@@ -457,7 +457,7 @@ export const gemini: Provider = {
           outputUsd: 1.875,
           confidence: "official",
           sourceNote:
-            "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-15 via direct table DOM read. The Gemini 3.6 Flash \"Flex\" tab publishes the same $0.375/M input, $0.0375/M cached, $1.875/M output as Batch through December 31, 2026 — Google prices Flex and Batch identically but bills them as separate service tiers.",
+            "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-15 via direct table DOM read. The Gemini 3.6 Flash \"Flex\" tab publishes the same $0.375/M input, $0.0375/M cached, $1.875/M output as Batch through December 31, 2026, Google prices Flex and Batch identically but bills them as separate service tiers.",
         },
         {
           label: "Flex (from 2027)",
@@ -477,7 +477,7 @@ export const gemini: Provider = {
           outputUsd: 6.75,
           confidence: "official",
           sourceNote:
-            "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-15 via direct table DOM read. The Gemini 3.6 Flash \"Priority\" tab publishes $1.35/M input, $0.135/M cached, $6.75/M output through December 31, 2026 — exactly 1.8x Standard.",
+            "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-15 via direct table DOM read. The Gemini 3.6 Flash \"Priority\" tab publishes $1.35/M input, $0.135/M cached, $6.75/M output through December 31, 2026, exactly 1.8x Standard.",
         },
         {
           label: "Priority (from 2027)",
@@ -487,7 +487,7 @@ export const gemini: Provider = {
           outputUsd: 13.5,
           confidence: "official",
           sourceNote:
-            "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-15. The Gemini 3.6 Flash \"Priority\" tab publishes $2.70/M input, $0.27/M cached, $13.50/M output starting January 1, 2027 — exactly 1.8x Standard's post-reversion rate.",
+            "Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), captured 2026-08-15. The Gemini 3.6 Flash \"Priority\" tab publishes $2.70/M input, $0.27/M cached, $13.50/M output starting January 1, 2027, exactly 1.8x Standard's post-reversion rate.",
         },
       ],
     },

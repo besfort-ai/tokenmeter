@@ -12,6 +12,7 @@ const { title, description = site.description } = Astro.props;
 const pageTitle = title ? `${title} - ${site.name}` : `${site.name}: ${site.tagline}`;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
 const canonical = new URL(path, Astro.site ?? site.url).href;
+const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
 const icon =
   'data:image/svg+xml,' +
   encodeURIComponent(
@@ -33,6 +34,11 @@ const icon =
     <meta property='og:title' content={pageTitle} />
     <meta property='og:description' content={description} />
     <meta property='og:url' content={canonical} />
+    <meta property='og:image' content={ogImage} />
+    <meta property='og:image:width' content='1200' />
+    <meta property='og:image:height' content='630' />
+    <meta property='og:image:alt' content={`${site.name}: ${site.tagline}`} />
+    <meta name='twitter:card' content='summary_large_image' />
     <script is:inline>
       try {
         var savedTheme = localStorage.getItem('theme');
@@ -88,6 +94,7 @@ const icon =
       <div class='wrap py-7'>
         <div class='flex flex-wrap items-center justify-between gap-x-6 gap-y-4'>
           <nav aria-label='More' class='flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-2'>
+            <a class='py-1 hover:text-ink hover:underline underline-offset-4' href='/data'>Data and MCP</a>
             <a class='py-1 hover:text-ink hover:underline underline-offset-4' href='https://besfort.ai'>besfort.ai</a>
             <a class='py-1 hover:text-ink hover:underline underline-offset-4' href='https://besfort.ai/privacy'>Privacy</a>
             <a class='py-1 hover:text-ink hover:underline underline-offset-4' href='https://besfort.ai/terms'>Terms</a>
@@ -107,7 +114,7 @@ const icon =
           <span class='num'>1 USD = {USD_TO_CHF} CHF, {USD_TO_EUR} EUR</span> ({FX_SOURCE}, <time datetime={FX_UPDATED_AT}>{FX_UPDATED_AT}</time>).
         </p>
         <p class='mt-1.5 text-xs'>
-          © 2026 Besfort. Prices change without notice; verify with each provider before purchasing. Provided as-is.
+          © 2027 Besfort. Prices change without notice; verify with each provider before purchasing. Provided as-is.
         </p>
         <p class='mt-1.5 text-xs'>
           All product names and trademarks belong to their owners. Besfort is independent and not affiliated with, endorsed by or sponsored by any company mentioned here.

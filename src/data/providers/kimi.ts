@@ -123,7 +123,7 @@ export const kimi: Provider = {
           outputUsd: 8.0,
           confidence: "official",
           sourceNote:
-            "Moonshot's official Kimi Model Inference Pricing page (platform.kimi.ai/docs/pricing/chat-k27-code), captured 2026-09-24, lists kimi-k2.7-code-highspeed at $1.90/M cache-miss input, $0.38/M cache-hit input, and $8/M output — exactly 2x standard. This API service tier is Direct-only; Foundry Global remains on Standard pricing.",
+            "Moonshot's official Kimi Model Inference Pricing page (platform.kimi.ai/docs/pricing/chat-k27-code), captured 2026-09-24, lists kimi-k2.7-code-highspeed at $1.90/M cache-miss input, $0.38/M cache-hit input, and $8/M output, exactly 2x standard. This API service tier is Direct-only; Foundry Global remains on Standard pricing.",
         },
       ],
     },
@@ -137,7 +137,7 @@ export const kimi: Provider = {
       confidence: "official",
       notes: "Native Microsoft Foundry Global tier; cached input now officially metered. Kimi's Direct API is listed separately above.",
       sourceNote:
-        "Input $0.95/M and output $4.00/M official. Azure Retail Prices API 'K2.6 cached glbl' meter now publishes cached input at $0.00016/1K ($0.16/M), effective 2026-07-01, captured 2026-07-23 — replacing the earlier ~$0.19/M billing-reconciled estimate.",
+        "Input $0.95/M and output $4.00/M official. Azure Retail Prices API 'K2.6 cached glbl' meter now publishes cached input at $0.00016/1K ($0.16/M), effective 2026-07-01, captured 2026-07-23, replacing the earlier ~$0.19/M billing-reconciled estimate.",
       effectiveDate: "2026-07-23",
     },
     {
@@ -273,7 +273,7 @@ export const kimi: Provider = {
   ],
   quirks: [
     {
-      title: "The cache meter the pricing page omitted — now published",
+      title: "The cache meter the pricing page omitted, now published",
       tone: "info",
       body: [
         "Microsoft Foundry's public page long showed no cached column for the K2.6 Global listing, so the rate was back-solved from a Cost Management export at ~$0.19 / CHF 0.15 per M (about 81% hit rate). As of 2026-07-01 Azure's Retail Prices API publishes a dedicated 'K2.6 cached glbl' meter at $0.16 / CHF 0.13 per M, so the catalog now carries the official figure instead of the reconciled estimate.",
@@ -290,8 +290,8 @@ export const kimi: Provider = {
       title: "K3's other Foundry meters do not name their own dimensions",
       tone: "warning",
       body: [
-        "Alongside the clearly-named Fireworks lane tracked here, Microsoft also published six K3 meters under its native 'Azure Kimi' product on 2026-08-01 — but they are labelled 'Model 6' and 'Model 7' with input/output tags that contradict their own prices. 'Model 7 Outp glbl' bills $0.33/M and 'Model 6 Outp DZ' bills $3.00/M, for instance, and no meter is named as cached input at all.",
-        "The six prices do form two coherent sets — $3.00/$0.30/$15.00 across 35 regions and $3.30/$0.33/$16.50 across 19 — which look like a Global and a Data Zone lane, and the second set matches the Fireworks meters exactly. But assigning those numbers to input, cached, and output would mean importing the mapping from Moonshot's own price list and presenting the result as an Azure rate. Until Microsoft renames the meters, only the Fireworks Data Zone lane is quoted here, and no Foundry Global row for K3 is claimed.",
+        "Microsoft also published six K3 meters under its native 'Azure Kimi' product on 2026-08-01, labelled 'Model 6' and 'Model 7' with input/output tags that contradicted their own prices. On 2027-01-02 the Azure Retail Prices feed lists three of them, effective 2027-01-01: 'Model 6 Outp glbl' at $15.00/M, 'Model 6 Outp DZ' at $3.00/M, and 'Model 7 Inp DZ' at $0.30/M.",
+        "Those three prices equal the output, input, and cached-input rates of the Fireworks K3 Global lane, but two of the labels say Data Zone. Assigning them to input, cached, and output would mean guessing the mapping and presenting it as an Azure rate. Until Microsoft renames the meters, only the Fireworks K3 lanes are quoted here.",
       ],
     },
   ],

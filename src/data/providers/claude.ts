@@ -7,11 +7,71 @@ export const claude: Provider = {
   org: "Anthropic",
   tagline: "Claude Fable 5.2 launched November 9 at $8/$40 per M, with Direct and Foundry Global lanes.",
   intro: [
+    "Claude Opus 5.6 costs $4/$0.20/$20 per M input/cache-read/output and Claude Sonnet 5.6 costs $2/$0.10/$10 on the Claude API, the same as Opus 5.5 and Sonnet 5.5. Batch halves input and output. Their Foundry rates are not listed here yet.",
     "Claude Fable 5.2 launched November 9, 2026, at $8/$0.20/$40 per M input/cache-read/output. It replaces Fable 5.1 and Fable 5, which cost $10/$50 and were removed from this catalog. Fast mode costs $16/$0.40/$80, and the Direct Batch lane halves input and output. Microsoft Foundry offers Fable 5.2 and Fable 5.2 Fast in Global Standard, hosted on Anthropic. Claude Mythos 5.2 has the same prices but is limited to organizations verified through Anthropic's programs.",
     "Claude Haiku 5.5 launched October 7 with a 1M-token context window and 128K max output. Its input, cache-read, and output rates depend on each prompt's length: $0.10/$0.01/$0.50 per M up to 100K tokens and $0.50/$0.05/$2.50 over 100K. The Direct API Batch lane halves input and output. Claude Sonnet 5.5 remains $2/$0.10/$10 per M after its October 7 cache-read price cut; its Batch rates are $1/$0.05/$5. Claude Opus 5.5 remains $4/$0.20/$20, with Batch at $2/$0.10/$10 and Fast mode at $8/$0.40/$40.",
     "Microsoft Foundry offers Claude Haiku 5.5 in Global Standard and US Data Zone Standard and bills Claude through CCUs at Anthropic's published per-model rates. Since October 15, Fast mode is also available for Opus 5.5 on Azure-hosted Foundry deployments. It costs $8/$0.40/$40 per M in Global and $8.80/$0.44/$44 in US Data Zone; Anthropic's cache-read and regional multipliers stack with its Fast mode rate. Fast mode is unavailable on Anthropic-hosted Foundry deployments. The compare workload stores monthly input totals rather than per-request prompt length, so Haiku's two prompt-price bands are shown as separate lanes. Foundry does not support the Message Batches API.",
   ],
   entries: [
+    {
+      model: "Claude Opus 5.6",
+      tier: "Direct",
+      inputUsd: 4,
+      cachedUsd: 0.2,
+      outputUsd: 20,
+      confidence: "official",
+      notes:
+        "First-party Claude API rate. Batch halves input and output. Anthropic offers Opus 5.6 Fast mode only on Google Cloud, so this lane has no Fast mode rate.",
+      sourceNote: "Anthropic's pricing page (platform.claude.com/docs/en/about-claude/pricing), checked 2027-01-02: $4/M input, $0.2/M cache hits, $20/M output, $5/M 5-minute and $8/M 1-hour cache writes.",
+      effectiveDate: "2027-01-02",
+      cacheWriteRates: [
+        { label: "5m write", usd: 5 },
+        { label: "1h write", usd: 8 },
+      ],
+      tokenizerNote:
+        "Claude 4.7+ and 5.x use a newer tokenizer emitting ~30% more tokens for identical text than Claude 4.6 and earlier.",
+      variants: [
+        {
+          label: "Batch",
+          conditions: { serviceTier: "batch" },
+          inputUsd: 2,
+          cachedUsd: 0.1,
+          outputUsd: 10,
+          confidence: "official",
+          sourceNote:
+            "Anthropic's pricing page (platform.claude.com/docs/en/about-claude/pricing), checked 2027-01-02, lists Opus 5.6 Batch at $2/M input and $10/M output. Cache multipliers stack with Batch; the published 0.05x cache-hit rate yields $0.10/M. Batch is a Claude API option.",
+        },
+      ],
+    },
+    {
+      model: "Claude Sonnet 5.6",
+      tier: "Direct",
+      inputUsd: 2,
+      cachedUsd: 0.1,
+      outputUsd: 10,
+      confidence: "official",
+      notes: "First-party Claude API rate. Batch halves input and output.",
+      sourceNote: "Anthropic's pricing page (platform.claude.com/docs/en/about-claude/pricing), checked 2027-01-02: $2/M input, $0.1/M cache hits, $10/M output, $2.5/M 5-minute and $4/M 1-hour cache writes.",
+      effectiveDate: "2027-01-02",
+      cacheWriteRates: [
+        { label: "5m write", usd: 2.5 },
+        { label: "1h write", usd: 4 },
+      ],
+      tokenizerNote:
+        "Claude 4.7+ and 5.x use a newer tokenizer emitting ~30% more tokens for identical text than Claude 4.6 and earlier.",
+      variants: [
+        {
+          label: "Batch",
+          conditions: { serviceTier: "batch" },
+          inputUsd: 1,
+          cachedUsd: 0.05,
+          outputUsd: 5,
+          confidence: "official",
+          sourceNote:
+            "Anthropic's pricing page (platform.claude.com/docs/en/about-claude/pricing), checked 2027-01-02, lists Sonnet 5.6 Batch at $1/M input and $5/M output. Cache multipliers stack with Batch; the published 0.05x cache-hit rate yields $0.05/M. Batch is a Claude API option.",
+        },
+      ],
+    },
     {
       model: "Claude Haiku 5.5 Up To 100K Prompt",
       tier: "Direct",
@@ -156,7 +216,7 @@ export const claude: Provider = {
       maxOutput: 128_000,
       confidence: "official",
       notes:
-        "Current Opus flagship. Anthropic includes the full 1M-token context at this rate; Batch is half price and first-party Fast mode is $8/$0.40/$40 per M.",
+        "Previous Opus release, at the same standard rates as Opus 5.6. Anthropic includes the full 1M-token context at this rate; Batch is half price and first-party Fast mode is $8/$0.40/$40 per M.",
       sourceNote:
         "Anthropic's Opus 5.5 announcement and official pricing page, captured 2026-09-23: standard rates are $4/M input, $0.20/M cache hits, and $20/M output; the model has a 1M context and 128K max output. Cache writes are $5/M for 5 minutes and $8/M for one hour, outside this schema.",
       effectiveDate: "2026-09-22",
@@ -442,7 +502,7 @@ export const claude: Provider = {
       title: "Cache writes and data residency (inference_geo)",
       tone: "info",
       body: [
-        "Explicit cache-hit rates are 0.025x on Fable/Mythos 5.2, 0.05x on Opus/Sonnet 5.5, and 0.1x on other models. Cache writes cost 1.25x base input (5m TTL, breaks even after 1 read) or 2x (1h TTL, breaks even after 2 reads). Setting inference_geo: \"us\" applies a 1.1x multiplier across all token categories. Claude Sonnet 4.5 retired on November 30, 2026.",
+        "Explicit cache-hit rates are 0.025x on Fable/Mythos 5.2, 0.05x on Opus/Sonnet 5.5 and 5.6, and 0.1x on other models. Cache writes cost 1.25x base input (5m TTL, breaks even after 1 read) or 2x (1h TTL, breaks even after 2 reads). Setting inference_geo: \"us\" applies a 1.1x multiplier across all token categories. Claude Sonnet 4.5 retired on November 30, 2026.",
       ],
     },
     {

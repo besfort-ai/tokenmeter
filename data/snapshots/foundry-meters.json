@@ -3264,7 +3264,7 @@
     "unitOfMeasure": "1K",
     "unitPrice": 0.003,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-08-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure Kimi | Model 6 Outp glbl Tokens | 1K": {
     "productName": "Azure Kimi",
@@ -3273,7 +3273,7 @@
     "unitOfMeasure": "1K",
     "unitPrice": 0.015,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-08-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure Kimi | Model 7 Inp DZ Tokens | 1K": {
     "productName": "Azure Kimi",
@@ -3282,34 +3282,7 @@
     "unitOfMeasure": "1K",
     "unitPrice": 0.0003,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-08-01T00:00:00Z"
-  },
-  "Azure Kimi | Model 7 Inp glbl Tokens | 1K": {
-    "productName": "Azure Kimi",
-    "meterName": "Model 7 Inp glbl Tokens",
-    "skuName": "Model 7 Inp glbl",
-    "unitOfMeasure": "1K",
-    "unitPrice": 0.0033,
-    "currencyCode": "USD",
-    "effectiveStartDate": "2026-08-01T00:00:00Z"
-  },
-  "Azure Kimi | Model 7 Outp DZ Tokens | 1K": {
-    "productName": "Azure Kimi",
-    "meterName": "Model 7 Outp DZ Tokens",
-    "skuName": "Model 7 Outp DZ",
-    "unitOfMeasure": "1K",
-    "unitPrice": 0.0165,
-    "currencyCode": "USD",
-    "effectiveStartDate": "2026-08-01T00:00:00Z"
-  },
-  "Azure Kimi | Model 7 Outp glbl Tokens | 1K": {
-    "productName": "Azure Kimi",
-    "meterName": "Model 7 Outp glbl Tokens",
-    "skuName": "Model 7 Outp glbl",
-    "unitOfMeasure": "1K",
-    "unitPrice": 0.00033,
-    "currencyCode": "USD",
-    "effectiveStartDate": "2026-08-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure Kimi | Provisioned Managed Data Zone Unit | 1/Hour": {
     "productName": "Azure Kimi",
@@ -10120,18 +10093,18 @@
     "meterName": "5.6 sol LongCo Cd Inp Std DZ 1M Tokens",
     "skuName": "5.6 sol LongCo Cd Inp Std DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 0.88,
+    "unitPrice": 1.1,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol LongCo Cd Inp Std Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol LongCo Cd Inp Std Gl 1M Tokens",
     "skuName": "5.6 sol LongCo Cd Inp Std Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 0.8,
+    "unitPrice": 1,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol LongCo Cd Wr PP DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
@@ -10156,18 +10129,18 @@
     "meterName": "5.6 sol LongCo Cd Wr Std DZ 1M Tokens",
     "skuName": "5.6 sol LongCo Cd Wr Std DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 11,
+    "unitPrice": 13.75,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol LongCo Cd Wr Std Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol LongCo Cd Wr Std Gl 1M Tokens",
     "skuName": "5.6 sol LongCo Cd Wr Std Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 10,
+    "unitPrice": 12.5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol LongCo Inp PP DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
@@ -10192,18 +10165,18 @@
     "meterName": "5.6 sol LongCo Inp Std DZ 1M Tokens",
     "skuName": "5.6 sol LongCo Inp Std DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 8.8,
+    "unitPrice": 11,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol LongCo Inp Std Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol LongCo Inp Std Gl 1M Tokens",
     "skuName": "5.6 sol LongCo Inp Std Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 8,
+    "unitPrice": 10,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol LongCo Opt PP DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
@@ -10228,162 +10201,162 @@
     "meterName": "5.6 sol LongCo Opt Std DZ 1M Tokens",
     "skuName": "5.6 sol LongCo Opt Std DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 33,
+    "unitPrice": 49.5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol LongCo Opt Std Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol LongCo Opt Std Gl 1M Tokens",
     "skuName": "5.6 sol LongCo Opt Std Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 30,
+    "unitPrice": 45,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Cd Inp PP DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Cd Inp PP DZ 1M Tokens",
     "skuName": "5.6 sol ShortCo Cd Inp PP DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 0.88,
+    "unitPrice": 1.1,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Cd Inp PP Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Cd Inp PP Gl 1M Tokens",
     "skuName": "5.6 sol ShortCo Cd Inp PP Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 0.8,
+    "unitPrice": 1,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Cd Inp Std DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Cd Inp Std DZ 1M Tokens",
     "skuName": "5.6 sol ShortCo Cd Inp Std DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 0.44,
+    "unitPrice": 0.55,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Cd Inp Std Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Cd Inp Std Gl 1M Tokens",
     "skuName": "5.6 sol ShortCo Cd Inp Std Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 0.4,
+    "unitPrice": 0.5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Cd Wr PP DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Cd Wr PP DZ 1M Tokens",
     "skuName": "5.6 sol ShortCo Cd Wr PP DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 11,
+    "unitPrice": 13.75,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Cd Wr PP Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Cd Wr PP Gl 1M Tokens",
     "skuName": "5.6 sol ShortCo Cd Wr PP Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 10,
+    "unitPrice": 12.5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Cd Wr Std DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Cd Wr Std DZ 1M Tokens",
     "skuName": "5.6 sol ShortCo Cd Wr Std DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 5.5,
+    "unitPrice": 6.875,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Cd Wr Std Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Cd Wr Std Gl 1M Tokens",
     "skuName": "5.6 sol ShortCo Cd Wr Std Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 5,
+    "unitPrice": 6.25,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Inp PP DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Inp PP DZ 1M Tokens",
     "skuName": "5.6 sol ShortCo Inp PP DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 8.8,
+    "unitPrice": 11,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Inp PP Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Inp PP Gl 1M Tokens",
     "skuName": "5.6 sol ShortCo Inp PP Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 8,
+    "unitPrice": 10,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Inp Std DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Inp Std DZ 1M Tokens",
     "skuName": "5.6 sol ShortCo Inp Std DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 4.4,
+    "unitPrice": 5.5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Inp Std Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Inp Std Gl 1M Tokens",
     "skuName": "5.6 sol ShortCo Inp Std Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 4,
+    "unitPrice": 5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Opt PP DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Opt PP DZ 1M Tokens",
     "skuName": "5.6 sol ShortCo Opt PP DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 44,
+    "unitPrice": 66,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Opt PP Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Opt PP Gl 1M Tokens",
     "skuName": "5.6 sol ShortCo Opt PP Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 40,
+    "unitPrice": 60,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Opt Std DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Opt Std DZ 1M Tokens",
     "skuName": "5.6 sol ShortCo Opt Std DZ",
     "unitOfMeasure": "1M",
-    "unitPrice": 22,
+    "unitPrice": 33,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 sol ShortCo Opt Std Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "5.6 sol ShortCo Opt Std Gl 1M Tokens",
     "skuName": "5.6 sol ShortCo Opt Std Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 20,
+    "unitPrice": 30,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 5.6 terra LongCo Cd Inp PP DZ 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
@@ -10966,9 +10939,9 @@
     "meterName": "56sol LoCo Cd Inp Fl Gl 1M Tokens",
     "skuName": "56sol LoCo Cd Inp Fl Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 0.4,
+    "unitPrice": 0.5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 56sol LoCo Cd Wr 12hr Dz 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
@@ -11011,36 +10984,36 @@
     "meterName": "56sol LoCo Cd Wr Fl Gl 1M Tokens",
     "skuName": "56sol LoCo Cd Wr Fl Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 5,
+    "unitPrice": 6.25,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 56sol LoCo Inp Fl Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "56sol LoCo Inp Fl Gl 1M Tokens",
     "skuName": "56sol LoCo Inp Fl Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 4,
+    "unitPrice": 5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 56sol LoCo Opt Fl Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "56sol LoCo Opt Fl Gl 1M Tokens",
     "skuName": "56sol LoCo Opt Fl Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 15,
+    "unitPrice": 22.5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 56sol ShCo Cd Inp Fl Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "56sol ShCo Cd Inp Fl Gl 1M Tokens",
     "skuName": "56sol ShCo Cd Inp Fl Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 0.2,
+    "unitPrice": 0.25,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 56sol ShCo Cd Wr 12hr Dz 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
@@ -11083,27 +11056,27 @@
     "meterName": "56sol ShCo Cd Wr Fl Gl 1M Tokens",
     "skuName": "56sol ShCo Cd Wr Fl Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 2.5,
+    "unitPrice": 3.125,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 56sol ShCo Inp Fl Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "56sol ShCo Inp Fl Gl 1M Tokens",
     "skuName": "56sol ShCo Inp Fl Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 2,
+    "unitPrice": 2.5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 56sol ShCo Opt Fl Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
     "meterName": "56sol ShCo Opt Fl Gl 1M Tokens",
     "skuName": "56sol ShCo Opt Fl Gl",
     "unitOfMeasure": "1M",
-    "unitPrice": 10,
+    "unitPrice": 15,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "Azure OpenAI GPT5 | 56terra LoCo Cd Inp Fl Gl 1M Tokens | 1M": {
     "productName": "Azure OpenAI GPT5",
@@ -19869,7 +19842,7 @@
     "unitOfMeasure": "1M",
     "unitPrice": 2.5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "MAI Models | Image 2.6 Flash Image Output DZ 1M Tokens | 1M": {
     "productName": "MAI Models",
@@ -19887,7 +19860,7 @@
     "unitOfMeasure": "1M",
     "unitPrice": 19,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "MAI Models | Image 2.6 Flash Text In DZ 1M Tokens | 1M": {
     "productName": "MAI Models",
@@ -19914,7 +19887,7 @@
     "unitOfMeasure": "1M",
     "unitPrice": 8,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "MAI Models | Image 2.6 Image Output DZ 1M Tokens | 1M": {
     "productName": "MAI Models",
@@ -19932,7 +19905,7 @@
     "unitOfMeasure": "1M",
     "unitPrice": 38,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "MAI Models | Image 2.6 Text Input DZ 1M Tokens | 1M": {
     "productName": "MAI Models",
@@ -19950,7 +19923,7 @@
     "unitOfMeasure": "1M",
     "unitPrice": 5,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "MAI Models | Image 2.7 Flash Image Input DZ 1M Tokens | 1M": {
     "productName": "MAI Models",
@@ -20085,7 +20058,7 @@
     "unitOfMeasure": "1M",
     "unitPrice": 1.75,
     "currencyCode": "USD",
-    "effectiveStartDate": "2026-09-01T00:00:00Z"
+    "effectiveStartDate": "2027-01-01T00:00:00Z"
   },
   "MAI Models | MAI code 2 flash Cd FT Gl 1M Tokens | 1M": {
     "productName": "MAI Models",
