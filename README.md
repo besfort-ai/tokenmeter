@@ -62,7 +62,19 @@ npx wrangler deploy
 
 ## Daily FX and model watch
 
-A daily GitHub Actions workflow (06:00 UTC) refreshes USD to CHF/EUR rates from [Frankfurter](https://frankfurter.dev), checks Azure Retail Prices and official pricing pages listed in `src/data/source-links.ts`, flags entries older than 30 days, runs tests and build, and opens a PR with a diff report when changes are detected. Provider prices require review before merge.
+A daily GitHub Actions workflow (06:00 UTC) refreshes USD to CHF/EUR rates from [Frankfurter](https://frankfurter.dev), checks Azure Retail Prices and official pricing pages listed in `src/data/source-links.ts`, flags entries older than 30 days, runs tests and build, and opens a PR with a diff report when changes are detected. It never changes provider prices.
+
+The PR needs an approving review and a passing `check` before it merges. GitHub holds this check because a workflow opened the PR. Somebody with write access starts it with **Approve workflows to run** on the PR page.
+
+The reviewer (a person or a coding agent) first compares the prices in `src/data/providers/`, following the steps under "Before approving" in the report, when the report lists:
+
+- a changed or newly tracked pricing page, or a changed meter
+- a source under "Fetch Warnings". It could not be fetched, or its page had too little text to hold a price table. It keeps its old snapshot, so it is not listed as a change.
+
+The watch covers only the pages in `src/data/source-links.ts` and the Foundry meters in `eastus2`. A test checks that every pricing page linked in `src/data/providers/` is on that list. The one exception is the Azure OpenAI pricing page, because the Foundry meters cover the prices that cite it. The watch does not notice a change to:
+
+- a price that cites only another page, such as a model page or an announcement
+- a price that a page shows only after a tab or button is selected, such as Mistral batch prices
 
 ## Accuracy
 

@@ -23,6 +23,8 @@ const FOUNDRY_API_URL =
 const MAX_PAGES = 15;
 const FETCH_TIMEOUT_MS = 10_000;
 const MAX_REPORT_ITEMS = 60;
+// A page with less text than this cannot hold a price table, for example when only its title is readable.
+const MIN_PAGE_TEXT_LENGTH = 1_000;
 
 function isAsciiWhitespace(ch) {
   return ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r' || ch === '\f';
@@ -44,7 +46,8 @@ function findBlockEnd(lower, openEnd, tagName) {
 
 /**
  * Strip scripts, styles, comments, and HTML tags, then collapse whitespace so
- * cosmetic markup changes do not trigger false diffs.
+ * cosmetic markup changes do not trigger false diffs. Text in `noscript` stays,
+ * because the Gemini pricing page has its price tables only there.
  */
 export function normalizeHtml(html) {
   const input = String(html ?? '');
@@ -82,7 +85,7 @@ export function normalizeHtml(html) {
     }
     const tagName = lower.slice(nameStart, nameEnd);
 
-    if (tagName === 'script' || tagName === 'style' || tagName === 'noscript') {
+    if (tagName === 'script' || tagName === 'style') {
       i = findBlockEnd(lower, gt, tagName);
     } else {
       i = gt + 1;
@@ -90,11 +93,19 @@ export function normalizeHtml(html) {
     out.push(' ');
   }
 
-  return out
-    .join('')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return collapseWhitespace(out.join('').replace(/&nbsp;/gi, ' '));
+}
+
+function collapseWhitespace(text) {
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Only HTML has tags to strip. In Markdown and plain text, a `<` can be part of
+ * a price row, such as "(<272K context)", so that text is kept as it is.
+ */
+function normalizePage(body, contentType) {
+  return /html/i.test(contentType ?? '') ? normalizeHtml(body) : collapseWhitespace(body);
 }
 
 export function sha256Hex(text) {
@@ -181,6 +192,9 @@ export function diffSourceHashes(prev = {}, next = {}) {
   return { added, changed, removed };
 }
 
+/**
+ * @param {{ foundryDiff: any, sourceDiff: any, foundryCount: number, sourceCount: number, warnings?: string[] }} run
+ */
 export function formatWatchReport({ foundryDiff, sourceDiff, foundryCount, sourceCount, warnings = [] }) {
   const lines = [
     '## Automated Daily Update Report',
@@ -252,7 +266,49 @@ export function formatWatchReport({ foundryDiff, sourceDiff, foundryCount, sourc
     }
   }
 
-  lines.push('', 'FX rates and snapshot diffs are updated automatically. Review changed meters and provider pages before updating `src/data/providers/*.ts`.');
+  const pagesChanged = sourceDiff.changed.length > 0;
+  const pagesAdded = sourceDiff.added.length > 0;
+  const metersChanged = foundryDiff.added.length + foundryDiff.changed.length + foundryDiff.removed.length > 0;
+  // A source that could not be fetched or read keeps its old snapshot, so it never shows up as a change.
+  const hasUncheckedSources = warnings.length > 0;
+
+  lines.push('', '### Before approving');
+  if (pagesChanged || pagesAdded || metersChanged || hasUncheckedSources) {
+    lines.push('This pull request updates exchange rates and snapshots only. It does not update prices.', '');
+    if (hasUncheckedSources) {
+      lines.push(
+        'This run could not check every source. Prices at the sources under "Fetch Warnings" may have changed, even though no change is listed for them.',
+        '',
+      );
+    }
+
+    const steps = [];
+    if (pagesChanged) steps.push('Open each changed page listed above.');
+    if (pagesAdded) {
+      steps.push('Open each newly tracked page listed above. It has no earlier snapshot, so this run cannot tell whether it changed.');
+    }
+    if (metersChanged) {
+      steps.push(
+        `Open the diff of \`data/snapshots/foundry-meters.json\` for the full list of changed meters. Each list above stops at ${MAX_REPORT_ITEMS} meters.`,
+      );
+    }
+    if (hasUncheckedSources) {
+      steps.push('Open each source under "Fetch Warnings". The links are in `src/data/source-links.ts`.');
+    }
+    steps.push(
+      'Compare the prices with `src/data/providers/`, following "Updating Models and Prices" in `AGENTS.md`.',
+      'If every price matches, approve this pull request.',
+      'If a price differs, or you cannot verify it, do not approve yet. Fix the price, or record why it cannot be confirmed, in a separate pull request from `main`. Approve this one after that merges. Do not commit to this branch, because the next run overwrites it.',
+    );
+    lines.push('A person or a coding agent can do these steps:', '');
+    steps.forEach((step, index) => lines.push(`${index + 1}. ${step}`));
+  } else {
+    lines.push(
+      'No price comparison is needed for the tracked sources. No tracked pricing page or meter changed.',
+      '',
+      'Prices that cite only other pages, such as model pages and announcements, are not checked by this run. Neither are prices that a page shows only after a tab or button is selected, such as Mistral batch prices. The tracked pages are listed in `src/data/source-links.ts`. The Azure OpenAI pricing page is not tracked, because the Foundry meters cover the prices that cite it.',
+    );
+  }
   return lines.join('\n') + '\n';
 }
 
@@ -312,12 +368,19 @@ async function fetchFoundryMeters() {
   return normalizeFoundryItems(items);
 }
 
-async function fetchSourceHashes(urls, prevHashes) {
+/**
+ * @typedef {Record<string, { hash: string, length: number }>} SourceHashes
+ * @param {string[]} urls
+ * @param {SourceHashes} prevHashes
+ * @param {(url: string, init?: RequestInit) => Promise<Response>} fetchPage
+ * @returns {Promise<{ hashes: SourceHashes, warnings: string[] }>}
+ */
+export async function fetchSourceHashes(urls, prevHashes, fetchPage = fetch) {
   const next = {};
   const warnings = [];
   for (const url of urls) {
     try {
-      const res = await fetch(url, {
+      const res = await fetchPage(url, {
         headers: {
           'user-agent': 'TokenMeter-Watcher/1.0 (+https://tokenmeter.besfort.ai)',
           accept: 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.8',
@@ -329,8 +392,14 @@ async function fetchSourceHashes(urls, prevHashes) {
         if (prevHashes[url]) next[url] = prevHashes[url];
         continue;
       }
-      const html = await res.text();
-      const normalized = normalizeHtml(html);
+      const normalized = normalizePage(await res.text(), res.headers.get('content-type'));
+      if (normalized.length < MIN_PAGE_TEXT_LENGTH) {
+        warnings.push(
+          `${url}: only ${normalized.length} characters of text, too little for a price table (kept previous hash if present)`,
+        );
+        if (prevHashes[url]) next[url] = prevHashes[url];
+        continue;
+      }
       next[url] = {
         hash: sha256Hex(normalized),
         length: normalized.length,
