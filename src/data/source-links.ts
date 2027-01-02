@@ -41,6 +41,21 @@ const OFFICIAL_SOURCES: Record<ProviderSlug, SourceLink> = {
   },
 };
 
+/**
+ * Pricing pages that prices cite next to the main source of their provider.
+ * `scripts/watch-models.mjs` reads every `href` in this file, so these pages are tracked too.
+ * The Azure OpenAI pricing page is left out. Azure serves two versions of it with different prices, and the
+ * Foundry meters already cover the prices that cite it.
+ */
+export const ADDITIONAL_PRICING_PAGES: SourceLink[] = [
+  // The Markdown version has tables that are missing from the HTML version.
+  { label: "OpenAI API pricing", href: "https://developers.openai.com/api/docs/pricing.md" },
+  { label: "Moonshot Kimi batch pricing", href: "https://platform.kimi.ai/docs/pricing/batch" },
+  { label: "Moonshot Kimi K2.6 pricing", href: "https://platform.kimi.ai/docs/pricing/chat-k26" },
+  { label: "Moonshot Kimi K2.7 Code pricing", href: "https://platform.kimi.ai/docs/pricing/chat-k27-code" },
+  { label: "MiniMax pricing overview", href: "https://platform.minimax.io/docs/pricing/overview" },
+];
+
 export function officialSourceFor(providerSlug: ProviderSlug): SourceLink {
   return OFFICIAL_SOURCES[providerSlug];
 }
