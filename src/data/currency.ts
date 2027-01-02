@@ -7,7 +7,7 @@
  *
  * Reference rate, not a live FX feed. See the footer disclosure.
  */
-export const USD_TO_CHF = 0.805;
+export const USD_TO_CHF = 0.87;
 
 /** Convert a USD amount to CHF using the site reference rate. */
 export function usdToChf(usd: number): number {
