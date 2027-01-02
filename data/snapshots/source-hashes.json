@@ -8,7 +8,7 @@
     "length": 4146
   },
   "https://cohere.com/pricing": {
-    "hash": "3056dc25990b55face7318b2abcd4ad4143d52591968d5167ab79f8628aa7a50",
+    "hash": "9c94a22bcfe419ff78b4afb7bcb08b72dfa6f9a6b7926a8f8f1781d20d8004b4",
     "length": 12953
   },
   "https://developers.openai.com/api/docs/guides/decisions": {
@@ -40,8 +40,8 @@
     "length": 20629
   },
   "https://platform.claude.com/docs/en/about-claude/pricing": {
-    "hash": "96e8e9bd4051f6082f74b7f0c52c02ed6e9467c2bd9b4213186468cc7feaaab5",
-    "length": 32905
+    "hash": "6d36e05ff4e70089ccd15a9efdd88d37b10ad8c0d1ab4a4b3ae0cc997c02af2e",
+    "length": 32578
   },
   "https://platform.kimi.ai/docs/pricing/chat-k3": {
     "hash": "13b0015f24785652ad0ea4b48f5762512f853cc27653f7c5e8fe07f0cc88941f",
