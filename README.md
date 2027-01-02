@@ -11,6 +11,10 @@ Built with Astro 7, Tailwind CSS v4 and Cloudflare Workers Static Assets.
 - **Confidence markers:** see how well supported each price is.
 - **Dated prices:** every provider file records effective dates, so old data can be found and reviewed.
 
+## Data
+
+The site publishes its chat model prices as JSON at [tokenmeter.besfort.ai/prices.json](https://tokenmeter.besfort.ai/prices.json). The [data page](https://tokenmeter.besfort.ai/data) shows how to read it from an MCP client.
+
 ## Local development
 
 Requires Node.js 26 and npm.
@@ -28,6 +32,7 @@ npm run dev
 | Check provider data | `node scripts/sync-fx-and-check.mjs` |
 | Update FX rates | `node scripts/sync-fx-and-check.mjs --write` |
 | Watch Foundry meters and provider pages | `npm run watch:models` |
+| Fail if the catalog audit is older than 7 days (run by hand) | `node scripts/check-catalog-freshness.mjs` |
 
 ## Deploy
 

@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { buildCompareRows } from '@/data/compare-data';
+import BesfortCta from '@/components/BesfortCta.astro';
 import { USD_TO_CHF, USD_TO_EUR } from '@/data/fx-rates';
 import { DEFAULT_WORKLOAD } from '@/lib/calc';
+import { currentCompareRows } from '@/lib/public-data';
 
-const rows = buildCompareRows();
+const rows = currentCompareRows();
 const providerNames = [...new Set(rows.map((row) => row.provider))].sort((a, b) => a.localeCompare(b));
 const payload = JSON.stringify({
   rows,
@@ -47,7 +48,7 @@ const defaultCache = 97;
     <h1 class='text-3xl md:text-4xl'>Compare LLM API prices</h1>
     <p class='mt-3 max-w-2xl text-muted'>Filter the catalog, set a workload and sort by what it would cost. Open a row for sources, cache-write rates and price variants.</p>
 
-    <section class='card mt-8 p-5' aria-label='Filters and workload'>
+    <search class='card mt-8 block p-5' aria-label='Filters and workload'>
       <div class='grid gap-4 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1.3fr]'>
         <div>
           <label class='label' for='search'>Search</label>
@@ -97,7 +98,7 @@ const defaultCache = 97;
           Has cache meter only
         </label>
       </div>
-    </section>
+    </search>
 
     <div class='mt-6 flex flex-wrap items-center gap-3'>
       <p class='text-sm text-muted' id='result-count' role='status'></p>
@@ -129,9 +130,11 @@ const defaultCache = 97;
     </div>
 
     <p class='mt-4 max-w-3xl text-xs text-muted'>
-      Totals use base rates. Where no cached price is listed, cache hits are billed at the full input rate. Cache writes and conditional variants are shown in row details but are not included in totals.
+      Totals use the standard rates in effect when the page was built, and peak rates for time-of-day pricing. Where no cached price is listed, cache hits are billed at the full input rate. Cache writes and conditional variants are shown in row details but are not included in totals. Variants that had ended when the page was built are left out.
     </p>
   </div>
+
+  <BesfortCta />
 
   <script is:inline type='application/json' id='compare-data' set:html={payload} />
 
@@ -185,7 +188,7 @@ const defaultCache = 97;
       String(value ?? '').replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
     const money = (usd: number | null): string => {
-      if (usd == null) return '—';
+      if (usd == null) return '-';
       const value = usd * data.rates[currency()];
       return (
         symbols[currency()] +
@@ -308,12 +311,12 @@ const defaultCache = 97;
             <span><span class='block font-medium'>${escapeHtml(row.model)}</span><span class='block text-xs text-muted'>${escapeHtml(meta)}</span></span>
           </button>
         </td>
-        <td><span class='badge'>${escapeHtml(row.tier || '—')}</span></td>
+        <td><span class='badge'>${escapeHtml(row.tier || '-')}</span></td>
         <td class='num right'>${money(row.inputUsd)}</td>
         <td class='num right'>${money(row.cachedUsd)}</td>
         <td class='num right'>${money(row.outputUsd)}</td>
         <td class='num right font-medium'>${money(total(row))}</td>
-        <td><span class='num block text-xs'>${escapeHtml(row.effectiveDate || '—')}</span><span class='text-xs text-muted'>${escapeHtml(row.confidence)}</span></td>
+        <td><span class='num block text-xs'>${escapeHtml(row.effectiveDate || '-')}</span><span class='text-xs text-muted'>${escapeHtml(row.confidence)}</span></td>
       </tr>
       <tr id='detail-${index}' class='bg-raised' ${open ? '' : 'hidden'}><td colspan='7'>${detailHtml(row)}</td></tr>`;
     };

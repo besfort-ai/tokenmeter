@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const snippet = JSON.stringify({ mcpServers: { fetch: { command: 'uvx', args: ['mcp-server-fetch'] } } }, null, 2);
+---
+
+<BaseLayout title='Price data and MCP' description='Download TokenMeter LLM API prices as JSON, or read them from an MCP client.'>
+  <div class='wrap pt-12'>
+    <h1 class='text-3xl md:text-4xl'>Price data and MCP</h1>
+    <p class='mt-3 max-w-2xl text-muted'>
+      <a class='link' href='/prices.json'>prices.json</a> lists the chat model prices in USD per 1M tokens, with confidence, effective date, variants and source.
+    </p>
+
+    <section class='mt-10' aria-labelledby='mcp-title'>
+      <h2 id='mcp-title' class='text-xl'>Read it from an AI assistant</h2>
+      <p class='mt-2 max-w-2xl text-sm text-muted'>
+        Add the reference <a class='link' href='https://github.com/modelcontextprotocol/servers/tree/main/src/fetch'>MCP fetch server</a> to your MCP client. It needs <a class='link' href='https://docs.astral.sh/uv/'>uv</a>.
+      </p>
+      <pre class='card mt-4 overflow-x-auto p-5 text-sm' role='region' aria-label='MCP client configuration' tabindex='0'><code>{snippet}</code></pre>
+      <p class='mt-4 max-w-2xl text-sm text-muted'>
+        Then ask: "Fetch https://tokenmeter.besfort.ai/prices.json and read all of it. Which models are cheapest for my workload?" The server returns long files in parts.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

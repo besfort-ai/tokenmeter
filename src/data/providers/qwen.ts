@@ -99,7 +99,7 @@ export const qwen: Provider = {
       title: "No per-token Qwen meter on Foundry",
       tone: "warning",
       body: [
-        "Microsoft Foundry hosts Qwen models (e.g. the Qwen3-VL family) only via Managed Compute: dedicated A100/H100/MI300 GPUs at $4-8 / CHF 3.22-6.44 per compute hour. There is no serverless per-token Qwen listing on the Foundry pricing page — neither native nor Fireworks-hosted — so cost per token depends entirely on your utilization.",
+        "Microsoft Foundry hosts Qwen models (e.g. the Qwen3-VL family) only via Managed Compute: dedicated A100/H100/MI300 GPUs at $4-8 / CHF 3.22-6.44 per compute hour. There is no serverless per-token Qwen listing on the Foundry pricing page, neither native nor Fireworks-hosted, so cost per token depends entirely on your utilization.",
       ],
     },
     {
@@ -113,7 +113,7 @@ export const qwen: Provider = {
       title: "Qwen3.8 cache rates are model-specific",
       tone: "insight",
       body: [
-        "Model Studio's Context Cache doc states the generic rule — explicit cache hits at 10% of the input rate, cache creation at 125%, and implicit hits at 20% — but Qwen3.8 and Qwen4 models publish their own cache prices. The catalog uses those official figures for Qwen4-Max and Qwen3.8 Flash; the Qwen3.7 rows continue to use the derived 10% explicit-cache-read convention.",
+        "Model Studio's Context Cache doc states the generic rule, explicit cache hits at 10% of the input rate, cache creation at 125%, and implicit hits at 20%, but Qwen3.8 and Qwen4 models publish their own cache prices. The catalog uses those official figures for Qwen4-Max and Qwen3.8 Flash; the Qwen3.7 rows continue to use the derived 10% explicit-cache-read convention.",
       ],
     },
     {

@@ -6,3 +6,6 @@
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cache-Control: no-transform
+
+/prices.json
+  Access-Control-Allow-Origin: *

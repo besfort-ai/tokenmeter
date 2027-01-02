@@ -122,9 +122,9 @@ export const embeddings: Provider = {
       outputUsd: 0,
       confidence: "official",
       notes:
-        "Best RAG / code-retrieval pick. Matryoshka dims 256/512/1024/1536 (default 1536); input_type query/document distinction. Cohere publishes this per-token rate under the 'Advanced retrieval models' tab of its pricing page; Microsoft's live Foundry meter independently reads exactly $0.12/M.",
+        "Best RAG / code-retrieval pick. Matryoshka dims 256/512/1024/1536 (default 1536); input_type query/document distinction. Cohere's pricing page showed this per-token rate when last seen on 2026-08-17. It could not be confirmed there on 2027-01-02.",
       sourceNote:
-        "Cohere publishes this rate first-party on cohere.com/pricing under the 'Advanced retrieval models' tab, reading verbatim '$0.12 / 1M tokens' for Embed 4 (captured 2026-08-17); the same tab also publishes an image cost of $0.47/1M, a dimension this schema doesn't model. The figure is absent from the page's server-rendered HTML — only the default 'Workplace systems' tab is server-rendered, so this tab must be clicked in a live browser to see it, and Internet Archive snapshots (SSR-only) cannot show it.",
+        "Cohere published this rate first-party on cohere.com/pricing under the 'Advanced retrieval models' tab, reading verbatim '$0.12 / 1M tokens' for Embed 4 (captured 2026-08-17); the same tab also publishes an image cost of $0.47/1M, a dimension this schema doesn't model. At that capture the figure was absent from the page's server-rendered HTML; only a click on that tab in a live browser showed it. On 2027-01-02 the page could not confirm it.",
       effectiveDate: "2026-07-29",
     },
     {
@@ -135,7 +135,7 @@ export const embeddings: Provider = {
       outputUsd: 0,
       confidence: "official",
       notes:
-        "Same $0.12/M as the direct lane but officially metered — currently the only published source for this rate; image embeddings bill separately at $0.47/M image tokens.",
+        "Same $0.12/M as the direct lane but officially metered, currently the only published source for this rate; image embeddings bill separately at $0.47/M image tokens.",
       sourceNote:
         "Azure Retail Prices API 'Embed v4 Txt Glbl Tokens' at $0.00012/1K ($0.12/M) across 39 commercial regions, effective 2026-02-01, captured 2026-07-29. Companion 'Embed v4 Img Glbl Tokens' meter is $0.00047/1K ($0.47/M). US Gov regions price higher ($0.15/M) and are excluded per the commercial-majority convention.",
       effectiveDate: "2026-02-01",
@@ -160,7 +160,7 @@ export const embeddings: Provider = {
       outputUsd: 0,
       confidence: "official",
       sourceNote:
-        "Azure Retail Prices API 'text-embedding-3-large-glbl Tokens' meter: $0.00013/1K ($0.13/M) across 17 commercial regions, effective 2024-06-01, captured 2026-08-07. developers.openai.com/api/docs/pricing no longer lists per-token embeddings rates. Corroborated by developers.openai.com/api/docs/guides/embeddings, which quotes 9,615 pages per USD at ~800 tokens/page — inverting to exactly $0.13/M. US Gov Cloud bills this model under a separate 'text-embedding-3-large-regional Tokens' meter at $0.163/M, excluded per the commercial-majority convention.",
+        "Azure Retail Prices API 'text-embedding-3-large-glbl Tokens' meter: $0.00013/1K ($0.13/M) across 17 commercial regions, effective 2024-06-01, captured 2026-08-07. developers.openai.com/api/docs/pricing no longer lists per-token embeddings rates. Corroborated by developers.openai.com/api/docs/guides/embeddings, which quotes 9,615 pages per USD at ~800 tokens/page, inverting to exactly $0.13/M. US Gov Cloud bills this model under a separate 'text-embedding-3-large-regional Tokens' meter at $0.163/M, excluded per the commercial-majority convention.",
       effectiveDate: "2024-06-01",
     },
     {
@@ -172,7 +172,7 @@ export const embeddings: Provider = {
       confidence: "official",
       notes: "Cheapest solid option.",
       sourceNote:
-        "Azure Retail Prices API 'text-embedding-3-small-glbl Tokens' meter: $0.00002/1K ($0.02/M) across 17 commercial regions, effective 2024-06-01, captured 2026-08-07. developers.openai.com/api/docs/pricing no longer lists per-token embeddings rates. Corroborated by developers.openai.com/api/docs/guides/embeddings, which quotes 62,500 pages per USD at ~800 tokens/page — inverting to exactly $0.02/M. US Gov Cloud bills this model under a separate 'text-embedding-3-small-regional Tokens' meter at $0.025/M, excluded per the commercial-majority convention.",
+        "Azure Retail Prices API 'text-embedding-3-small-glbl Tokens' meter: $0.00002/1K ($0.02/M) across 17 commercial regions, effective 2024-06-01, captured 2026-08-07. developers.openai.com/api/docs/pricing no longer lists per-token embeddings rates. Corroborated by developers.openai.com/api/docs/guides/embeddings, which quotes 62,500 pages per USD at ~800 tokens/page, inverting to exactly $0.02/M. US Gov Cloud bills this model under a separate 'text-embedding-3-small-regional Tokens' meter at $0.025/M, excluded per the commercial-majority convention.",
       effectiveDate: "2024-06-01",
     },
     {
@@ -184,7 +184,7 @@ export const embeddings: Provider = {
       confidence: "official",
       notes: "Legacy: worse than 3-small on cost and quality. Avoid.",
       sourceNote:
-        "Azure Retail Prices API 'embedding-ada-glbl Tokens' meter: $0.0001/1K ($0.10/M) across 15 commercial regions, effective 2024-06-01, captured 2026-08-07. developers.openai.com/api/docs/pricing no longer lists per-token embeddings rates. Corroborated by developers.openai.com/api/docs/guides/embeddings, which quotes 12,500 pages per USD at ~800 tokens/page — inverting to exactly $0.10/M. US Gov Cloud bills this model under a separate 'embedding-ada-regional Tokens' meter at $0.125/M, excluded per the commercial-majority convention.",
+        "Azure Retail Prices API 'embedding-ada-glbl Tokens' meter: $0.0001/1K ($0.10/M) across 15 commercial regions, effective 2024-06-01, captured 2026-08-07. developers.openai.com/api/docs/pricing no longer lists per-token embeddings rates. Corroborated by developers.openai.com/api/docs/guides/embeddings, which quotes 12,500 pages per USD at ~800 tokens/page, inverting to exactly $0.10/M. US Gov Cloud bills this model under a separate 'embedding-ada-regional Tokens' meter at $0.125/M, excluded per the commercial-majority convention.",
       effectiveDate: "2024-06-01",
     },
   ],

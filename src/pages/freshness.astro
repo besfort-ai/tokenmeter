@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { buildCompareRows } from '@/data/compare-data';
-import { CATALOG_VERIFIED_AT, FRESHNESS_THRESHOLDS_DAYS } from '@/data/catalog-meta';
+import { CATALOG_VERIFIED_AT, FRESHNESS_THRESHOLDS_DAYS, UNCONFIRMED_LANES } from '@/data/catalog-meta';
+import { currentCompareRows } from '@/lib/public-data';
 
-const rows = buildCompareRows();
+const rows = currentCompareRows();
 const verifiedAt = String(CATALOG_VERIFIED_AT).slice(0, 10);
 const today = new Date().toISOString().slice(0, 10);
 const ageDays = Math.max(0, Math.floor((Date.parse(today) - Date.parse(verifiedAt)) / 86_400_000));
@@ -29,7 +29,7 @@ const byProvider = providerNames.map((name) => {
     total: list.length,
     counts: levels.map((level) => countLevel(list, level)),
     hidden: list.filter((row) => row.cachedUsd == null).length,
-    latest: list.map((row) => String(row.effectiveDate ?? '')).sort().at(-1) || '—',
+    latest: list.map((row) => String(row.effectiveDate ?? '')).sort().at(-1) || '-',
   };
 });
 
@@ -86,7 +86,7 @@ const upcoming = rows
                   <dd class='num'>{item.count} ({item.percent.toFixed(1)}%)</dd>
                 </div>
                 <div class='mt-1.5 h-2 overflow-hidden rounded-full border border-line-strong bg-raised' aria-hidden='true'>
-                  <div class='h-full bg-acid' style={`width:${item.percent}%`} />
+                  <div class='h-full w-(--share) bg-acid' style={`--share:${item.percent}%`} />
                 </div>
               </div>
             ))
@@ -97,6 +97,23 @@ const upcoming = rows
         </p>
       </section>
     </div>
+
+    {
+      UNCONFIRMED_LANES.length > 0 && (
+        <section class='mt-12' aria-labelledby='unconfirmed-title'>
+          <h2 id='unconfirmed-title' class='text-xl'>Prices not confirmed on {verifiedAt}</h2>
+          <p class='mt-2 max-w-2xl text-sm text-muted'>All other prices were checked against their source that day. These keep their earlier price.</p>
+          <ul class='card mt-4 divide-y divide-line'>
+            {UNCONFIRMED_LANES.map((lane) => (
+              <li class='px-5 py-3.5 text-sm'>
+                <span class='font-medium'>{lane.label}</span>
+                <span class='block text-muted'>{lane.reason}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     <section class='mt-12' aria-labelledby='providers-title'>
       <h2 id='providers-title' class='text-xl'>By provider</h2>

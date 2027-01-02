@@ -771,6 +771,18 @@ const TIERED_ROWS: {
     tier: "Direct",
     tiers: { batch: { inputUsd: 1.0, cachedUsd: 0.05, outputUsd: 5.0 } },
   },
+  {
+    providerSlug: "claude",
+    model: "Claude Opus 5.6",
+    tier: "Direct",
+    tiers: { batch: { inputUsd: 2.0, cachedUsd: 0.1, outputUsd: 10.0 } },
+  },
+  {
+    providerSlug: "claude",
+    model: "Claude Sonnet 5.6",
+    tier: "Direct",
+    tiers: { batch: { inputUsd: 1.0, cachedUsd: 0.05, outputUsd: 5.0 } },
+  },
 ];
 
 function findTieredRow(row: CompareRow) {

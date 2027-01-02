@@ -23,6 +23,25 @@ export interface ChangelogSource {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2027-01-02",
+    title: "Catalog audit, Claude Opus 5.6 and Sonnet 5.6",
+    tag: "pricing",
+    body: [
+      "Checked catalog prices against their sources. Foundry prices were matched to Azure retail meters, or to Microsoft and Anthropic pages where no meter exists. Five prices could not be confirmed and keep their earlier value: DeepSeek-V4 Pro on the Fireworks direct API, pplx-decider-flash-v1.2, Cohere embed-v-4-0 Direct, and GPT-6 Rosalind Direct with its Long Context lane. The freshness page lists them.",
+      "Added Direct lanes for Claude Opus 5.6 ($4/$0.20/$20 per M input/cached-input/output) and Claude Sonnet 5.6 ($2/$0.10/$10), with Batch and cache-write rates.",
+      "The home and compare pages now use the standard rate in effect, so ended promotions such as Gemini 3.8 and 3.6 Flash no longer lower their totals. Time-of-day lanes use their first published rate, which is the peak rate.",
+      "Added prices.json and a page that shows how to read it from an MCP client.",
+    ],
+    sources: [
+      { label: "Anthropic pricing", href: "https://platform.claude.com/docs/en/about-claude/pricing" },
+      { label: "Gemini API pricing", href: "https://ai.google.dev/gemini-api/docs/pricing" },
+      { label: "Z.ai pricing", href: "https://docs.z.ai/guides/overview/pricing" },
+      { label: "Mistral inference pricing", href: "https://docs.mistral.ai/inference/pricing" },
+      { label: "Azure Retail Prices API", href: "https://prices.azure.com/api/retail/prices" },
+    ],
+    sourcesVerifiedOn: "2027-01-02",
+  },
+  {
     date: "2026-12-21",
     title: "Microsoft Foundry meters for GPT-6.3 Astra, GPT-6.2 Sol, Qwen4-Max, and Kimi K3.1 Pro",
     tag: "pricing",
@@ -190,11 +209,11 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Kimi API pricing — K3.1 Pro rates, cache writes, and K2 access notice",
+        label: "Kimi API pricing: K3.1 Pro rates, cache writes, and K2 access notice",
         href: "https://platform.kimi.ai/docs/pricing/chat",
       },
       {
-        label: "Kimi K3.1 Pro API guide — model IDs and context window",
+        label: "Kimi K3.1 Pro API guide: model IDs and context window",
         href: "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
       },
       {
@@ -202,7 +221,7 @@ export const changelog: ChangelogEntry[] = [
         href: "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/kimi/",
       },
       {
-        label: "Azure Retail Prices API — Foundry K3.1 meter query",
+        label: "Azure Retail Prices API: Foundry K3.1 meter query",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%20%27k3.1%27%29",
       },
     ],
@@ -218,19 +237,19 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "OpenAI API changelog — Decisions API general availability",
+        label: "OpenAI API changelog: Decisions API general availability",
         href: "https://developers.openai.com/api/docs/changelog",
       },
       {
-        label: "OpenAI Decisions API guide — availability and billing",
+        label: "OpenAI Decisions API guide: availability and billing",
         href: "https://developers.openai.com/api/docs/guides/decisions",
       },
       {
-        label: "OpenAI API pricing — GPT-6 Luna cache read and write rates",
+        label: "OpenAI API pricing: GPT-6 Luna cache read and write rates",
         href: "https://developers.openai.com/api/docs/pricing",
       },
       {
-        label: "Azure Retail Prices API — GPT-6 Luna Decisions meter query",
+        label: "Azure Retail Prices API: GPT-6 Luna Decisions meter query",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28productName%29%2C%20%27azure%20openai%27%29%20and%20contains%28tolower%28meterName%29%2C%20%27decision%27%29",
       },
     ],
@@ -246,11 +265,11 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Perplexity API changelog — Decisions API v1.2 models",
+        label: "Perplexity API changelog: Decisions API v1.2 models",
         href: "https://docs.perplexity.ai/docs/resources/changelog",
       },
       {
-        label: "Perplexity API pricing — Decisions API model rates",
+        label: "Perplexity API pricing: Decisions API model rates",
         href: "https://docs.perplexity.ai/docs/getting-started/pricing",
       },
     ],
@@ -266,11 +285,11 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Cohere Rerank 5 release — API rates and Foundry availability",
+        label: "Cohere Rerank 5 release: API rates and Foundry availability",
         href: "https://cohere.com/blog/rerank-5",
       },
       {
-        label: "Cohere API pricing — Advanced retrieval models",
+        label: "Cohere API pricing: Advanced retrieval models",
         href: "https://cohere.com/pricing",
       },
       {
@@ -278,7 +297,7 @@ export const changelog: ChangelogEntry[] = [
         href: "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/cohere/#pricing",
       },
       {
-        label: "Azure Retail Prices API — Cohere Rerank meters",
+        label: "Azure Retail Prices API: Cohere Rerank meters",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%20%27rerank%27%29",
       },
     ],
@@ -294,15 +313,15 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "OpenAI API changelog — 12-hour prompt caching",
+        label: "OpenAI API changelog: 12-hour prompt caching",
         href: "https://developers.openai.com/api/docs/changelog",
       },
       {
-        label: "OpenAI prompt caching guide — write rates by lifetime",
+        label: "OpenAI prompt caching guide: write rates by lifetime",
         href: "https://developers.openai.com/api/docs/guides/prompt-caching",
       },
       {
-        label: "OpenAI API pricing — model cache-write prices",
+        label: "OpenAI API pricing: model cache-write prices",
         href: "https://developers.openai.com/api/docs/pricing",
       },
     ],
@@ -318,15 +337,15 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Mistral API pricing — current Standard, Batch, and Priority rates",
+        label: "Mistral API pricing: current Standard, Batch, and Priority rates",
         href: "https://docs.mistral.ai/inference/pricing",
       },
       {
-        label: "Mistral changelog — October 6 launch offer duration",
+        label: "Mistral changelog: October 6 launch offer duration",
         href: "https://docs.mistral.ai/resources/changelogs",
       },
       {
-        label: "Azure Retail Prices API — complete Foundry Models feed",
+        label: "Azure Retail Prices API: complete Foundry Models feed",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27",
       },
     ],
@@ -342,15 +361,15 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Perplexity Agent API models — DeepSeek V4 Pro route and rates",
+        label: "Perplexity Agent API models: DeepSeek V4 Pro route and rates",
         href: "https://docs.perplexity.ai/docs/agent-api/models",
       },
       {
-        label: "DeepSeek Models & Pricing — version and peak/off-peak rates",
+        label: "DeepSeek Models & Pricing: version and peak/off-peak rates",
         href: "https://api-docs.deepseek.com/quick_start/pricing/",
       },
       {
-        label: "Perplexity API changelog — October model additions",
+        label: "Perplexity API changelog: October model additions",
         href: "https://docs.perplexity.ai/docs/resources/changelog",
       },
     ],
@@ -366,23 +385,23 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "MiniMax Research — M3.1 Flash release and API pricing",
+        label: "MiniMax Research: M3.1 Flash release and API pricing",
         href: "https://www.minimax.io/blog/minimax-m31f",
       },
       {
-        label: "MiniMax API release notes — October 19 model rollout",
+        label: "MiniMax API release notes: October 19 model rollout",
         href: "https://platform.minimax.io/docs/release-notes/models",
       },
       {
-        label: "MiniMax API pricing overview — current token rates",
+        label: "MiniMax API pricing overview: current token rates",
         href: "https://platform.minimax.io/docs/pricing/overview",
       },
       {
-        label: "MiniMax OpenAI-compatible API — model ID, context, and service tiers",
+        label: "MiniMax OpenAI-compatible API: model ID, context, and service tiers",
         href: "https://platform.minimax.io/docs/api-reference/text-openai-api",
       },
       {
-        label: "Azure Retail Prices API — MiniMax Foundry meter query",
+        label: "Azure Retail Prices API: MiniMax Foundry meter query",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%20%27minimax%27%29",
       },
     ],
@@ -398,19 +417,19 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Microsoft Learn — Flex eligibility, model support, and 50% discount",
+        label: "Microsoft Learn: Flex eligibility, model support, and 50% discount",
         href: "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/flex-processing",
       },
       {
-        label: "Azure Retail Prices API — GPT-6 Global Flex meters",
+        label: "Azure Retail Prices API: GPT-6 Global Flex meters",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20productName%20eq%20%27Azure%20OpenAI%20GPT6%27%20and%20contains%28tolower%28meterName%29%2C%20%27flex%27%29",
       },
       {
-        label: "Azure Retail Prices API — complete Foundry Models feed",
+        label: "Azure Retail Prices API: complete Foundry Models feed",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27",
       },
       {
-        label: "Microsoft Foundry Blog — GPT-6 model availability and standard prices",
+        label: "Microsoft Foundry Blog: GPT-6 model availability and standard prices",
         href: "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-september-2026/",
       },
     ],
@@ -426,19 +445,19 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "DeepSeek API changelog — alias update and unchanged API pricing",
+        label: "DeepSeek API changelog: alias update and unchanged API pricing",
         href: "https://api-docs.deepseek.com/updates/",
       },
       {
-        label: "DeepSeek V4.1 Flash-1017 — release details and open weights",
+        label: "DeepSeek V4.1 Flash-1017: release details and open weights",
         href: "https://api-docs.deepseek.com/news/news261017/",
       },
       {
-        label: "DeepSeek Models & Pricing — current snapshot and token rates",
+        label: "DeepSeek Models & Pricing: current snapshot and token rates",
         href: "https://api-docs.deepseek.com/quick_start/pricing/",
       },
       {
-        label: "Azure Retail Prices API — complete Foundry Models feed",
+        label: "Azure Retail Prices API: complete Foundry Models feed",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27",
       },
     ],
@@ -454,23 +473,23 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "NVIDIA Blog — Nemotron 3.5 Super VL launch and Perplexity partnership",
+        label: "NVIDIA Blog: Nemotron 3.5 Super VL launch and Perplexity partnership",
         href: "https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/",
       },
       {
-        label: "Perplexity Agent API models — NVIDIA Nemotron rates and limits",
+        label: "Perplexity Agent API models: NVIDIA Nemotron rates and limits",
         href: "https://docs.perplexity.ai/docs/agent-api/models",
       },
       {
-        label: "Perplexity API changelog — October Nemotron model listing",
+        label: "Perplexity API changelog: October Nemotron model listing",
         href: "https://docs.perplexity.ai/docs/resources/changelog",
       },
       {
-        label: "Microsoft Learn — current Fireworks model deployment catalog",
+        label: "Microsoft Learn: current Fireworks model deployment catalog",
         href: "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog",
       },
       {
-        label: "Azure Retail Prices API — Foundry Nemotron meter query",
+        label: "Azure Retail Prices API: Foundry Nemotron meter query",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%20%27nemotron%27%29",
       },
     ],
@@ -486,19 +505,19 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Anthropic Claude Platform release notes — October 15 Fast mode update",
+        label: "Anthropic Claude Platform release notes: October 15 Fast mode update",
         href: "https://platform.claude.com/docs/en/release-notes/overview",
       },
       {
-        label: "Anthropic Fast mode — model availability, rates, and cache modifiers",
+        label: "Anthropic Fast mode: model availability, rates, and cache modifiers",
         href: "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
       },
       {
-        label: "Anthropic Claude pricing — Foundry CCU billing and Fast mode modifiers",
+        label: "Anthropic Claude pricing: Foundry CCU billing and Fast mode modifiers",
         href: "https://platform.claude.com/docs/en/about-claude/pricing",
       },
       {
-        label: "Anthropic Claude in Microsoft Foundry — hosted deployment options",
+        label: "Anthropic Claude in Microsoft Foundry: hosted deployment options",
         href: "https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry",
       },
     ],
@@ -514,27 +533,27 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Microsoft Foundry Blog — GPT-chat-latest update and current price",
+        label: "Microsoft Foundry Blog: GPT-chat-latest update and current price",
         href: "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-chat-latest-gets-more-intelligent-interactive-and-personal-in-microsoft-foun/4564574",
       },
       {
-        label: "Microsoft Learn — GPT-chat-latest snapshot, lifecycle, and context",
+        label: "Microsoft Learn: GPT-chat-latest snapshot, lifecycle, and context",
         href: "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
       },
       {
-        label: "Microsoft Learn — Global and Data Zone model availability",
+        label: "Microsoft Learn: Global and Data Zone model availability",
         href: "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
       },
       {
-        label: "OpenAI API model page — chat-latest identity, limits, and price",
+        label: "OpenAI API model page: chat-latest identity, limits, and price",
         href: "https://developers.openai.com/api/docs/models/chat-latest",
       },
       {
-        label: "OpenAI API pricing — chat-latest current rates",
+        label: "OpenAI API pricing: chat-latest current rates",
         href: "https://developers.openai.com/api/docs/pricing",
       },
       {
-        label: "Azure Retail Prices API — chat-latest meter snapshots",
+        label: "Azure Retail Prices API: chat-latest meter snapshots",
         href: "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20productName%20eq%20%27Azure%20OpenAI%20GPT5%27%20and%20contains%28tolower%28meterName%29%2C%20%27chat-latest%27%29",
       },
     ],
@@ -550,23 +569,23 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Google Gemini API release notes — Gemini 4 Argon GA",
+        label: "Google Gemini API release notes: Gemini 4 Argon GA",
         href: "https://ai.google.dev/gemini-api/docs/changelog",
       },
       {
-        label: "Google Gemini 4 Argon — model ID, modalities, and token limits",
+        label: "Google Gemini 4 Argon: model ID, modalities, and token limits",
         href: "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
       },
       {
-        label: "Google Gemini 4 Argon guide — launch pricing and model details",
+        label: "Google Gemini 4 Argon guide: launch pricing and model details",
         href: "https://ai.google.dev/gemini-api/docs/latest-model",
       },
       {
-        label: "Google Gemini API pricing — Standard, Batch, Flex, and Priority rates",
+        label: "Google Gemini API pricing: Standard, Batch, Flex, and Priority rates",
         href: "https://ai.google.dev/gemini-api/docs/pricing",
       },
       {
-        label: "Azure Retail Prices API — Gemini Foundry meter search",
+        label: "Azure Retail Prices API: Gemini Foundry meter search",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%27gemini%27%29",
       },
     ],
@@ -582,19 +601,19 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Perplexity API Platform Forum — v1.1 model launch and $0.02/M rate",
+        label: "Perplexity API Platform Forum: v1.1 model launch and $0.02/M rate",
         href: "https://community.perplexity.ai/t/pplx-decider-v1-1-27b-our-updated-open-weights-multimodal-decision-model-is-now-available/6286",
       },
       {
-        label: "Perplexity Decisions API — current model IDs, behavior, and billing",
+        label: "Perplexity Decisions API: current model IDs, behavior, and billing",
         href: "https://docs.perplexity.ai/docs/decisions/quickstart",
       },
       {
-        label: "Perplexity model card — v1.1 update and Apache 2.0 weights",
+        label: "Perplexity model card: v1.1 update and Apache 2.0 weights",
         href: "https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b",
       },
       {
-        label: "Azure Retail Prices API — Perplexity model meter search",
+        label: "Azure Retail Prices API: Perplexity model meter search",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%27pplx-decider%27%29",
       },
     ],
@@ -610,23 +629,23 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Microsoft Foundry Blog — Microsoft-Decision-1 availability and Data Zone pricing",
+        label: "Microsoft Foundry Blog: Microsoft-Decision-1 availability and Data Zone pricing",
         href: "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-in-microsoft-foundry-for-decision-and-classific/4562742",
       },
       {
-        label: "Azure Retail Prices API — Microsoft Decision 1 meter",
+        label: "Azure Retail Prices API: Microsoft Decision 1 meter",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20meterName%20eq%20%27Microsoft%20Decision%201%201M%20Tokens%27",
       },
       {
-        label: "Microsoft Learn — deploy and use Microsoft-Decision-1",
+        label: "Microsoft Learn: deploy and use Microsoft-Decision-1",
         href: "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision",
       },
       {
-        label: "Microsoft Developer — Microsoft-Decision-1 use and input/output pricing",
+        label: "Microsoft Developer: Microsoft-Decision-1 use and input/output pricing",
         href: "https://commandline.microsoft.com/microsoft-decision-1-model-foundry/",
       },
       {
-        label: "Microsoft Foundry Model Catalog — Microsoft-Decision-1 model details",
+        label: "Microsoft Foundry Model Catalog: Microsoft-Decision-1 model details",
         href: "https://ai.azure.com/catalog/models/Microsoft-Decision-1?publisher=microsoft",
       },
     ],
@@ -641,15 +660,15 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "OpenAI API changelog — GPT-6.1 Sol Ultrafast availability",
+        label: "OpenAI API changelog: GPT-6.1 Sol Ultrafast availability",
         href: "https://developers.openai.com/api/docs/changelog",
       },
       {
-        label: "OpenAI API pricing — GPT-6 Astra and GPT-6.1 Sol Ultrafast rates",
+        label: "OpenAI API pricing: GPT-6 Astra and GPT-6.1 Sol Ultrafast rates",
         href: "https://developers.openai.com/api/docs/pricing?tab=suite",
       },
       {
-        label: "Azure Retail Prices API — full Foundry Models feed",
+        label: "Azure Retail Prices API: full Foundry Models feed",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27",
       },
     ],
@@ -664,7 +683,7 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Google Gemini API release notes — October 8 model routing changes",
+        label: "Google Gemini API release notes: October 8 model routing changes",
         href: "https://ai.google.dev/gemini-api/docs/changelog?release=09-18-2026",
       },
     ],
@@ -680,19 +699,19 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Azure Retail Prices API — Grok 4.7 Foundry meter query",
+        label: "Azure Retail Prices API: Grok 4.7 Foundry meter query",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%274.7%27%29",
       },
       {
-        label: "Microsoft Foundry Blog — Grok 4.7 deployment availability and pricing",
+        label: "Microsoft Foundry Blog: Grok 4.7 deployment availability and pricing",
         href: "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-grok-4-7-on-microsoft-foundry/4562168",
       },
       {
-        label: "Alibaba Cloud Model Studio pricing — current Qwen model availability",
+        label: "Alibaba Cloud Model Studio pricing: current Qwen model availability",
         href: "https://help.aliyun.com/en/model-studio/model-pricing",
       },
       {
-        label: "Alibaba Cloud Model Studio lifecycle — Qwen3.6 Max Preview retirement and replacement",
+        label: "Alibaba Cloud Model Studio lifecycle: Qwen3.6 Max Preview retirement and replacement",
         href: "https://help.aliyun.com/en/model-studio/model-depreciation",
       },
     ],
@@ -709,19 +728,19 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Microsoft Foundry Blog — Grok 4.7 availability and Global/Data Zone pricing",
+        label: "Microsoft Foundry Blog: Grok 4.7 availability and Global/Data Zone pricing",
         href: "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-grok-4-7-on-microsoft-foundry/4562168",
       },
       {
-        label: "Azure Retail Prices API — full Foundry Models feed",
+        label: "Azure Retail Prices API: full Foundry Models feed",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27",
       },
       {
-        label: "Microsoft Foundry Model Catalog — Cohere Embed V5 Pro",
+        label: "Microsoft Foundry Model Catalog: Cohere Embed V5 Pro",
         href: "https://ai.azure.com/catalog/models/Cohere-Embed-V5-Pro?task=embeddings",
       },
       {
-        label: "Microsoft Foundry Model Catalog — Cohere Embed V5 Fast",
+        label: "Microsoft Foundry Model Catalog: Cohere Embed V5 Fast",
         href: "https://ai.azure.com/catalog/models/Cohere-Embed-V5-Fast?task=embeddings",
       },
     ],
@@ -738,31 +757,31 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Anthropic API release notes — Haiku 5.5 launch and Sonnet 5.5 cache-read change",
+        label: "Anthropic API release notes: Haiku 5.5 launch and Sonnet 5.5 cache-read change",
         href: "https://platform.claude.com/docs/en/release-notes/overview",
       },
       {
-        label: "Anthropic Claude Haiku 5.5 — prompt-size pricing, context, and availability",
+        label: "Anthropic Claude Haiku 5.5: prompt-size pricing, context, and availability",
         href: "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
       },
       {
-        label: "Anthropic Claude Sonnet 5.5 — updated cache-read price",
+        label: "Anthropic Claude Sonnet 5.5: updated cache-read price",
         href: "https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5",
       },
       {
-        label: "Anthropic pricing — Batch, cache, Foundry CCU, and US Data Zone rates",
+        label: "Anthropic pricing: Batch, cache, Foundry CCU, and US Data Zone rates",
         href: "https://platform.claude.com/docs/en/about-claude/pricing",
       },
       {
-        label: "Anthropic Claude in Microsoft Foundry — hosting options and feature support",
+        label: "Anthropic Claude in Microsoft Foundry: hosting options and feature support",
         href: "https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry",
       },
       {
-        label: "Microsoft Learn — Claude model deployment types and Haiku 5.5 availability",
+        label: "Microsoft Learn: Claude model deployment types and Haiku 5.5 availability",
         href: "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models-quotas-limits",
       },
       {
-        label: "Azure Retail Prices API — full Foundry Models feed",
+        label: "Azure Retail Prices API: full Foundry Models feed",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27",
       },
     ],
@@ -778,11 +797,11 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Alibaba Cloud Model Studio pricing — Qwen3.6 Max Preview modes and rates",
+        label: "Alibaba Cloud Model Studio pricing: Qwen3.6 Max Preview modes and rates",
         href: "https://help.aliyun.com/en/model-studio/model-pricing",
       },
       {
-        label: "Alibaba Cloud Model Studio lifecycle — October 10 retirement and Qwen3.7 Max replacement",
+        label: "Alibaba Cloud Model Studio lifecycle: October 10 retirement and Qwen3.7 Max replacement",
         href: "https://www.alibabacloud.com/help/id/model-studio/model-depreciation",
       },
     ],
@@ -798,19 +817,19 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "OpenAI API changelog — Decisions API beta launch",
+        label: "OpenAI API changelog: Decisions API beta launch",
         href: "https://developers.openai.com/api/docs/changelog",
       },
       {
-        label: "OpenAI Decisions API — availability and input-only pricing",
+        label: "OpenAI Decisions API: availability and input-only pricing",
         href: "https://developers.openai.com/api/docs/guides/decisions",
       },
       {
-        label: "OpenAI GPT-6 Luna model — context window",
+        label: "OpenAI GPT-6 Luna model: context window",
         href: "https://developers.openai.com/api/docs/models/gpt-6-luna",
       },
       {
-        label: "Azure Retail Prices API — Foundry Decisions meter query",
+        label: "Azure Retail Prices API: Foundry Decisions meter query",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%27decisions%27%29",
       },
     ],
@@ -826,15 +845,15 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Mistral changelog — two-week Large 4 launch offer",
+        label: "Mistral changelog: two-week Large 4 launch offer",
         href: "https://docs.mistral.ai/resources/changelogs",
       },
       {
-        label: "Mistral inference pricing — Standard, Batch, Priority, and original prices",
+        label: "Mistral inference pricing: Standard, Batch, Priority, and original prices",
         href: "https://docs.mistral.ai/inference/pricing",
       },
       {
-        label: "Mistral Large 4 model card — public preview and context window",
+        label: "Mistral Large 4 model card: public preview and context window",
         href: "https://docs.mistral.ai/models/mistral-large",
       },
     ],
@@ -850,15 +869,15 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Mistral Large 4 — public preview, model ID, and context window",
+        label: "Mistral Large 4: public preview, model ID, and context window",
         href: "https://docs.mistral.ai/models/mistral-large-4-0",
       },
       {
-        label: "Mistral inference pricing — Standard, Batch, and Priority rates",
+        label: "Mistral inference pricing: Standard, Batch, and Priority rates",
         href: "https://docs.mistral.ai/inference/pricing",
       },
       {
-        label: "Azure Retail Prices API — Mistral Large 4 token-meter query",
+        label: "Azure Retail Prices API: Mistral Large 4 token-meter query",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%27mistral%20large%204%27%29",
       },
     ],
@@ -874,15 +893,15 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Kimi API — context-caching prices, TTLs, and billing behavior",
+        label: "Kimi API: context-caching prices, TTLs, and billing behavior",
         href: "https://platform.kimi.ai/docs/guide/context-caching",
       },
       {
-        label: "Moonshot AI — Kimi K3 context-caching upgrade announcement",
+        label: "Moonshot AI: Kimi K3 context-caching upgrade announcement",
         href: "https://forum.moonshot.ai/t/context-caching-upgrade-5-min-1-hour-ttl-options/613",
       },
       {
-        label: "Kimi API Platform — current K3 input, cache-write, cache-hit, and output rates",
+        label: "Kimi API Platform: current K3 input, cache-write, cache-hit, and output rates",
         href: "https://platform.kimi.ai/",
       },
     ],
@@ -898,19 +917,19 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Perplexity API pricing — Decisions API rate",
+        label: "Perplexity API pricing: Decisions API rate",
         href: "https://docs.perplexity.ai/docs/getting-started/pricing",
       },
       {
-        label: "Perplexity Decisions API — model behavior and billing",
+        label: "Perplexity Decisions API: model behavior and billing",
         href: "https://docs.perplexity.ai/docs/decisions/quickstart",
       },
       {
-        label: "Perplexity model card — pplx-decider-v1-27b and Apache 2.0 license",
+        label: "Perplexity model card: pplx-decider-v1-27b and Apache 2.0 license",
         href: "https://huggingface.co/perplexity-ai/pplx-decider-v1-27b",
       },
       {
-        label: "Azure Retail Prices API — Perplexity model meter search",
+        label: "Azure Retail Prices API: Perplexity model meter search",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%27pplx-decider%27%29",
       },
     ],
@@ -926,15 +945,15 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Cohere — Embed 5 availability and API pricing",
+        label: "Cohere: Embed 5 availability and API pricing",
         href: "https://cohere.com/blog/embed-5",
       },
       {
-        label: "Cohere API release notes — Embed 5 model IDs and Foundry availability",
+        label: "Cohere API release notes: Embed 5 model IDs and Foundry availability",
         href: "https://docs.cohere.com/changelog/embed-v5",
       },
       {
-        label: "Azure Retail Prices API — Embed 5 Foundry meter search",
+        label: "Azure Retail Prices API: Embed 5 Foundry meter search",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28tolower%28meterName%29%2C%27embed%205%27%29",
       },
     ],
@@ -950,23 +969,23 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Microsoft Foundry Blog — GPT-6.1 Sol availability and tier pricing",
+        label: "Microsoft Foundry Blog: GPT-6.1 Sol availability and tier pricing",
         href: "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-gpt-6-1-sol-in-microsoft-foundry-advanced-intelligence-optimized-for/4560811",
       },
       {
-        label: "OpenAI API changelog — GPT-6.1 Sol release",
+        label: "OpenAI API changelog: GPT-6.1 Sol release",
         href: "https://developers.openai.com/api/docs/changelog",
       },
       {
-        label: "OpenAI — GPT-6.1 Sol model details and pricing",
+        label: "OpenAI: GPT-6.1 Sol model details and pricing",
         href: "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
       },
       {
-        label: "OpenAI API pricing — GPT-6.1 Sol processing tiers",
+        label: "OpenAI API pricing: GPT-6.1 Sol processing tiers",
         href: "https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast",
       },
       {
-        label: "Azure Retail Prices API — Azure OpenAI GPT6 meters",
+        label: "Azure Retail Prices API: Azure OpenAI GPT6 meters",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20productName%20eq%20%27Azure%20OpenAI%20GPT6%27",
       },
     ],
@@ -982,15 +1001,15 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Microsoft Foundry — Claude Sonnet 5.5 availability",
+        label: "Microsoft Foundry: Claude Sonnet 5.5 availability",
         href: "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/claude-sonnet-5-5-is-now-available-in-microsoft-foundry/4559774",
       },
       {
-        label: "Anthropic — Claude Sonnet 5.5 model details and pricing",
+        label: "Anthropic: Claude Sonnet 5.5 model details and pricing",
         href: "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
       },
       {
-        label: "Anthropic — model, Foundry CCU and Data Zone pricing",
+        label: "Anthropic: model, Foundry CCU and Data Zone pricing",
         href: "https://platform.claude.com/docs/en/about-claude/pricing",
       },
     ],
@@ -1006,11 +1025,11 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Azure Retail Prices API — GPT-6 meters",
+        label: "Azure Retail Prices API: GPT-6 meters",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20productName%20eq%20%27Azure%20OpenAI%20GPT6%27",
       },
       {
-        label: "Microsoft Azure — GPT-6 Astra, Sol, and Luna in Foundry",
+        label: "Microsoft Azure: GPT-6 Astra, Sol, and Luna in Foundry",
         href: "https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/",
       },
     ],
@@ -1027,35 +1046,35 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Microsoft Foundry Blog — DeepSeek V4.1 Flash",
+        label: "Microsoft Foundry Blog: DeepSeek V4.1 Flash",
         href: "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/deepseek-v4-1-flash-is-coming-to-microsoft-foundry/4556431",
       },
       {
-        label: "Azure Retail Prices API — native Azure Deepseek meters",
+        label: "Azure Retail Prices API: native Azure Deepseek meters",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20productName%20eq%20%27Azure%20Deepseek%20Models%27",
       },
       {
-        label: "Azure Retail Prices API — Fireworks V4.1 Flash meters",
+        label: "Azure Retail Prices API: Fireworks V4.1 Flash meters",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20productName%20eq%20%27Azure%20Fireworks%20Models%27%20and%20contains%28tolower%28meterName%29%2C%27v4.1-flash%27%29",
       },
       {
-        label: "Azure Retail Prices API — Kimi K2.7 Code Global meters",
+        label: "Azure Retail Prices API: Kimi K2.7 Code Global meters",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20productName%20eq%20%27Azure%20Kimi%27%20and%20contains%28tolower%28meterName%29%2C%27k2.7%20code%27%29",
       },
       {
-        label: "DeepSeek — Models & Pricing",
+        label: "DeepSeek: Models & Pricing",
         href: "https://api-docs.deepseek.com/quick_start/pricing/",
       },
       {
-        label: "Moonshot — Kimi Model Inference Pricing",
+        label: "Moonshot: Kimi Model Inference Pricing",
         href: "https://platform.kimi.ai/docs/pricing/chat-k26",
       },
       {
-        label: "Moonshot — Kimi K2.7 Code model pricing",
+        label: "Moonshot: Kimi K2.7 Code model pricing",
         href: "https://platform.kimi.ai/docs/pricing/chat-k27-code",
       },
       {
-        label: "Moonshot — BatchJob Pricing",
+        label: "Moonshot: BatchJob Pricing",
         href: "https://platform.kimi.ai/docs/pricing/batch",
       },
     ],
@@ -1073,47 +1092,47 @@ export const changelog: ChangelogEntry[] = [
     ],
     sources: [
       {
-        label: "Microsoft — GPT-6 Astra, Sol, and Luna in Foundry",
+        label: "Microsoft: GPT-6 Astra, Sol, and Luna in Foundry",
         href: "https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/",
       },
       {
-        label: "OpenAI — GPT-6 Sol model documentation",
+        label: "OpenAI: GPT-6 Sol model documentation",
         href: "https://developers.openai.com/api/docs/models/gpt-6-sol",
       },
       {
-        label: "OpenAI — GPT-6 Luna model documentation",
+        label: "OpenAI: GPT-6 Luna model documentation",
         href: "https://developers.openai.com/api/docs/models/gpt-6-luna",
       },
       {
-        label: "Azure Retail Prices API — Azure OpenAI GPT6 meters",
+        label: "Azure Retail Prices API: Azure OpenAI GPT6 meters",
         href: "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20productName%20eq%20%27Azure%20OpenAI%20GPT6%27",
       },
       {
-        label: "Anthropic — Introducing Claude Opus 5.5",
+        label: "Anthropic: Introducing Claude Opus 5.5",
         href: "https://www.anthropic.com/claude-opus-5-5",
       },
       {
-        label: "Anthropic — Model and feature pricing",
+        label: "Anthropic: Model and feature pricing",
         href: "https://platform.claude.com/docs/en/about-claude/pricing",
       },
       {
-        label: "Microsoft Foundry Blog — Claude Opus 5.5",
+        label: "Microsoft Foundry Blog: Claude Opus 5.5",
         href: "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/claude-opus-5-5-comes-to-microsoft-foundry-for-long-running-coding-and-knowledge/4558051",
       },
       {
-        label: "Microsoft Learn — Claude models in Foundry",
+        label: "Microsoft Learn: Claude models in Foundry",
         href: "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models",
       },
       {
-        label: "Microsoft Learn — Claude CCU billing",
+        label: "Microsoft Learn: Claude CCU billing",
         href: "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models-billing",
       },
       {
-        label: "DeepSeek — Models & Pricing",
+        label: "DeepSeek: Models & Pricing",
         href: "https://api-docs.deepseek.com/quick_start/pricing/",
       },
       {
-        label: "State Council of China — 2026 public holiday schedule",
+        label: "State Council of China: 2026 public holiday schedule",
         href: "https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm",
       },
     ],
